@@ -7,7 +7,7 @@
   <meta name="description" content="Architecture and requirements guidance for moving a small-business Windows environment from on-premises Active Directory to cloud-native identity, endpoint, and desktop services.">
   <meta name="color-scheme" content="light dark">
   <title>Cloud Identity and Desktop Modernization Options · Cloud Migration Demo</title>
-  <link rel="stylesheet" href="../../styles.css?v=639257110262405759">
+  <link rel="stylesheet" href="../../styles.css?v=b7afcf1f6cfa">
 </head>
 <body data-index-path="../../index.html">
   <header class="topbar">
@@ -43,6 +43,50 @@
     <div class="markdown-body">
     <p><strong>Document status:</strong> Draft v0.1 <strong>Prepared for:</strong> Small-office cloud migration <strong>Scope:</strong> 6 users, 10 office PCs, one existing on-premises Active Directory environment <strong>Date:</strong> 2026-09-04</p>
 <p><strong>Currency:</strong> CAD unless otherwise stated</p>
+<h2>Executive summary</h2>
+<p><strong>Recommendation:</strong> Proceed with <strong>Solution 1 — Microsoft Entra ID join with Microsoft Intune</strong>. Retire the on-premises AD DS server by moving the 10 retained PCs to Entra ID join and Intune management, with six Microsoft 365 Business Premium with Teams licenses as the baseline and Google Workspace retained for Gmail, Drive, and Docs through approved SSO and provisioning. Section 10 gives the full rationale.</p>
+<p><strong>Why Solution 1:</strong></p>
+<ul>
+<li>It gives the strongest native control of the Windows PCs: identity, compliance, BitLocker, patching, configuration, and application deployment.</li>
+<li>Users keep local Windows productivity, and the design does not need persistent virtual desktops.</li>
+<li>It gives a direct path to a single authoritative identity for Windows, with Google Workspace continuing as the collaboration platform.</li>
+</ul>
+<p><strong>Cost at a glance</strong> (CAD, before tax, six users and up to 10 PCs; details in section 9):</p>
+<table><thead><tr>
+<th>Measure</th>
+<th>Solution 1: Entra ID + Intune</th>
+<th>Solution 2: Google + GCPW</th>
+<th>Solution 3: AVD</th>
+</tr></thead><tbody>
+<tr>
+<td>One-time implementation</td>
+<td>CAD 4,500–8,100 (36–54 hours)</td>
+<td>CAD 3,750–6,900 (30–46 hours)</td>
+<td>CAD 7,250–15,600 (58–104 hours)</td>
+</tr>
+<tr>
+<td>Recurring baseline</td>
+<td>CAD 228.80–278.80/month</td>
+<td>CAD 228.80–278.80/month</td>
+<td>CAD 808–1,678/month gross</td>
+</tr>
+<tr>
+<td>Routine maintenance</td>
+<td>CAD 375–750/month</td>
+<td>CAD 375–900/month</td>
+<td>CAD 750–1,800/month</td>
+</tr>
+</tbody></table>
+<p>The Google Workspace license fee, Azure consumption (except the AVD estimates), hardware, Internet service, and incident response are excluded from these ranges.</p>
+<p><strong>Conditions before production approval:</strong></p>
+<ol>
+<li>Complete the AD DS, application, and server-dependency discovery in section 4.7.</li>
+<li>Verify the Google Workspace entitlement and the Microsoft 365 Business Premium licensing baseline.</li>
+<li>Pass a one-user, one-PC pilot in which the production domain controller is not changed.</li>
+<li>Test cached sign-in for every assigned user and device, and establish two protected emergency accounts.</li>
+<li>Complete backup, a sample restore, and a rollback plan before any broad cutover.</li>
+</ol>
+<p><strong>How to read this document:</strong> Decision-makers should read this summary, section 8 (comparative assessment), and section 10 (recommendation). Architects and implementers should read sections 4 to 7 and the matching architecture and action-plan documents. Terms are defined in Appendix A (glossary).</p>
 <h2>1. Purpose</h2>
 <p>This document evaluates three options for retiring the existing on-premises Active Directory Domain Services (AD DS) server while retaining 10 physical office PCs and the current Google Workspace-centered application model.</p>
 <p>The evaluated options are:</p>
@@ -948,11 +992,109 @@
 <li><a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/autoscale-create-assign-scaling-plan">Microsoft: Azure Virtual Desktop autoscale scaling plans</a></li>
 <li><a href="https://azure.microsoft.com/en-ca/pricing/calculator/">Azure Pricing Calculator</a></li>
 </ul>
+<h2>Appendix A. Glossary</h2>
+<table><thead><tr>
+<th>Term</th>
+<th>Meaning in this document</th>
+</tr></thead><tbody>
+<tr>
+<td>AD DS</td>
+<td>Active Directory Domain Services: the on-premises Windows directory that provides domain sign-in, Group Policy, and domain services.</td>
+</tr>
+<tr>
+<td>Domain controller (DC)</td>
+<td>The server that hosts AD DS. Retirement of this server is the goal of the project.</td>
+</tr>
+<tr>
+<td>Entra ID</td>
+<td>Microsoft Entra ID, Microsoft&#39;s cloud identity and access-management service. It is not a hosted replacement for AD DS.</td>
+</tr>
+<tr>
+<td>Entra join</td>
+<td>Joining a Windows PC directly to Entra ID, without an on-premises domain.</td>
+</tr>
+<tr>
+<td>Entra Domain Services</td>
+<td>A managed Microsoft domain offering for legacy protocols. It is not a preferred option for this environment.</td>
+</tr>
+<tr>
+<td>Intune</td>
+<td>Microsoft&#39;s cloud endpoint-management service for configuration, compliance, applications, updates, and BitLocker.</td>
+</tr>
+<tr>
+<td>Conditional Access</td>
+<td>Entra policies that grant or block access based on user, device, location, and risk signals.</td>
+</tr>
+<tr>
+<td>MFA</td>
+<td>Multi-factor authentication.</td>
+</tr>
+<tr>
+<td>SSO / SAML</td>
+<td>Single sign-on. SAML is the federation protocol used to sign in to SaaS applications through Entra ID.</td>
+</tr>
+<tr>
+<td>GCPW</td>
+<td>Google Credential Provider for Windows, which lets a user sign in to Windows with a Google Account.</td>
+</tr>
+<tr>
+<td>Google Admin</td>
+<td>The Google Workspace administrative console, including Windows management features where licensed.</td>
+</tr>
+<tr>
+<td>AVD</td>
+<td>Azure Virtual Desktop, Microsoft&#39;s hosted Windows desktop and application service.</td>
+</tr>
+<tr>
+<td>FSLogix</td>
+<td>The profile-container technology used with AVD session hosts to store user profiles.</td>
+</tr>
+<tr>
+<td>MDM / UEM / RMM</td>
+<td>Mobile device management, unified endpoint management, and remote monitoring and management. These are types of endpoint-management tooling.</td>
+</tr>
+<tr>
+<td>EDR</td>
+<td>Endpoint detection and response: security tooling that detects and investigates threats on endpoints.</td>
+</tr>
+<tr>
+<td>BitLocker</td>
+<td>Windows full-disk encryption. Recovery keys must be escrowed in an approved administrative system.</td>
+</tr>
+<tr>
+<td>GPO</td>
+<td>Group Policy Object: AD DS-based Windows configuration. Its settings must be translated to Intune or replaced.</td>
+</tr>
+<tr>
+<td>LDAP / Kerberos / NTLM</td>
+<td>Directory-query and Windows authentication protocols that legacy applications may depend on.</td>
+</tr>
+<tr>
+<td>RADIUS / NPS</td>
+<td>Network access authentication protocol and the Windows Network Policy Server that implements it.</td>
+</tr>
+<tr>
+<td>Windows Autopilot</td>
+<td>Cloud-driven Windows device provisioning that uses Entra ID and Intune.</td>
+</tr>
+<tr>
+<td>Cached sign-in</td>
+<td>Local Windows sign-in for a user who has already signed in online. It does not cover first-time sign-in, new-device enrollment, password recovery, or live cloud authentication during an outage.</td>
+</tr>
+<tr>
+<td>RTO / RPO</td>
+<td>Recovery time objective (how long a service can be down) and recovery point objective (how much data loss is acceptable).</td>
+</tr>
+<tr>
+<td>Business Premium</td>
+<td>Microsoft 365 Business Premium, the bundle used as the common licensing baseline.</td>
+</tr>
+</tbody></table>
 
     </div>
   </article>
 </main>
 
-  <script src="../../site.js?v=639257110262405759" defer></script>
+  <script src="../../site.js?v=b7afcf1f6cfa" defer></script>
 </body>
 </html>

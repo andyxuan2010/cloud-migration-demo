@@ -25,6 +25,17 @@ Architecture and requirements documentation for modernizing a small-business Win
 | [azure virtual desktop architecture](10-architecture/azure-virtual-desktop-architecture.md) | Detailed design for Solution 3: Azure Virtual Desktop. |
 | [solution 3 implementation action plan](30-deployment/solution-3-implementation-action-plan.md) | Task-level execution checklist for Solution 3 AVD, including host pools, images, profiles, gates, recovery, and handover. |
 
+### Where to start
+
+| If you are | Start with | Then read |
+|---|---|---|
+| Approving the direction | [cloud identity migration options](90-decisions/cloud-identity-migration-options.md), beginning with its executive summary | Section 10 of the same document, then the [requirements](90-decisions/requirements.md) acceptance criteria. |
+| Checking requirements coverage | [requirements](90-decisions/requirements.md) | The architecture document for each solution under review. |
+| Designing or building the preferred solution | [entra id intune architecture](10-architecture/entra-id-intune-architecture.md) | [solution 1 implementation action plan](30-deployment/solution-1-implementation-action-plan.md). |
+| Evaluating a conditional alternative | [google workspace gcpw architecture](10-architecture/google-workspace-gcpw-architecture.md) (Solution 2) or [azure virtual desktop architecture](10-architecture/azure-virtual-desktop-architecture.md) (Solution 3) | Section 10.2 of the options document, which lists the conditions for each alternative, and the [solution 3 implementation action plan](30-deployment/solution-3-implementation-action-plan.md) for AVD. |
+
+Terms such as AD DS, GCPW, AVD, FSLogix, and RTO/RPO are defined in Appendix A of the options document.
+
 ## Recommended direction
 
 **Solution 1 — Microsoft Entra ID + Intune** remains the preferred baseline for retaining local Windows productivity while improving identity, endpoint security, configuration, patching, encryption, application deployment, and AD DS retirement.

@@ -2,10 +2,40 @@
 
 **Document status:** Draft v0.1  
 **Prepared for:** Small-office cloud migration  
-**Scope:** 6 users, 10 office PCs, one existing on-premises Active Directory environment
+**Scope:** 6 users, 10 office PCs, one existing on-premises Active Directory environment  
 **Date:** 2026-09-04
 
 **Currency:** CAD unless otherwise stated
+
+## Executive summary
+
+**Recommendation:** Proceed with **Solution 1 — Microsoft Entra ID join with Microsoft Intune**. Retire the on-premises AD DS server by moving the 10 retained PCs to Entra ID join and Intune management, with six Microsoft 365 Business Premium with Teams licenses as the baseline and Google Workspace retained for Gmail, Drive, and Docs through approved SSO and provisioning. Section 10 gives the full rationale.
+
+**Why Solution 1:**
+
+- It gives the strongest native control of the Windows PCs: identity, compliance, BitLocker, patching, configuration, and application deployment.
+- Users keep local Windows productivity, and the design does not need persistent virtual desktops.
+- It gives a direct path to a single authoritative identity for Windows, with Google Workspace continuing as the collaboration platform.
+
+**Cost at a glance** (CAD, before tax, six users and up to 10 PCs; details in section 9):
+
+| Measure | Solution 1: Entra ID + Intune | Solution 2: Google + GCPW | Solution 3: AVD |
+|---|---|---|---|
+| One-time implementation | CAD 4,500–8,100 (36–54 hours) | CAD 3,750–6,900 (30–46 hours) | CAD 7,250–15,600 (58–104 hours) |
+| Recurring baseline | CAD 228.80–278.80/month | CAD 228.80–278.80/month | CAD 808–1,678/month gross |
+| Routine maintenance | CAD 375–750/month | CAD 375–900/month | CAD 750–1,800/month |
+
+The Google Workspace license fee, Azure consumption (except the AVD estimates), hardware, Internet service, and incident response are excluded from these ranges.
+
+**Conditions before production approval:**
+
+1. Complete the AD DS, application, and server-dependency discovery in section 4.7.
+2. Verify the Google Workspace entitlement and the Microsoft 365 Business Premium licensing baseline.
+3. Pass a one-user, one-PC pilot in which the production domain controller is not changed.
+4. Test cached sign-in for every assigned user and device, and establish two protected emergency accounts.
+5. Complete backup, a sample restore, and a rollback plan before any broad cutover.
+
+**How to read this document:** Decision-makers should read this summary, section 8 (comparative assessment), and section 10 (recommendation). Architects and implementers should read sections 4 to 7 and the matching architecture and action-plan documents. Terms are defined in Appendix A (glossary).
 
 ## 1. Purpose
 
@@ -583,3 +613,31 @@ The project is complete only when:
 - [Microsoft: FSLogix profile containers for Azure Virtual Desktop](https://learn.microsoft.com/en-us/azure/virtual-desktop/fslogix-profile-containers)
 - [Microsoft: Azure Virtual Desktop autoscale scaling plans](https://learn.microsoft.com/en-us/azure/virtual-desktop/autoscale-create-assign-scaling-plan)
 - [Azure Pricing Calculator](https://azure.microsoft.com/en-ca/pricing/calculator/)
+
+## Appendix A. Glossary
+
+| Term | Meaning in this document |
+|---|---|
+| AD DS | Active Directory Domain Services: the on-premises Windows directory that provides domain sign-in, Group Policy, and domain services. |
+| Domain controller (DC) | The server that hosts AD DS. Retirement of this server is the goal of the project. |
+| Entra ID | Microsoft Entra ID, Microsoft's cloud identity and access-management service. It is not a hosted replacement for AD DS. |
+| Entra join | Joining a Windows PC directly to Entra ID, without an on-premises domain. |
+| Entra Domain Services | A managed Microsoft domain offering for legacy protocols. It is not a preferred option for this environment. |
+| Intune | Microsoft's cloud endpoint-management service for configuration, compliance, applications, updates, and BitLocker. |
+| Conditional Access | Entra policies that grant or block access based on user, device, location, and risk signals. |
+| MFA | Multi-factor authentication. |
+| SSO / SAML | Single sign-on. SAML is the federation protocol used to sign in to SaaS applications through Entra ID. |
+| GCPW | Google Credential Provider for Windows, which lets a user sign in to Windows with a Google Account. |
+| Google Admin | The Google Workspace administrative console, including Windows management features where licensed. |
+| AVD | Azure Virtual Desktop, Microsoft's hosted Windows desktop and application service. |
+| FSLogix | The profile-container technology used with AVD session hosts to store user profiles. |
+| MDM / UEM / RMM | Mobile device management, unified endpoint management, and remote monitoring and management. These are types of endpoint-management tooling. |
+| EDR | Endpoint detection and response: security tooling that detects and investigates threats on endpoints. |
+| BitLocker | Windows full-disk encryption. Recovery keys must be escrowed in an approved administrative system. |
+| GPO | Group Policy Object: AD DS-based Windows configuration. Its settings must be translated to Intune or replaced. |
+| LDAP / Kerberos / NTLM | Directory-query and Windows authentication protocols that legacy applications may depend on. |
+| RADIUS / NPS | Network access authentication protocol and the Windows Network Policy Server that implements it. |
+| Windows Autopilot | Cloud-driven Windows device provisioning that uses Entra ID and Intune. |
+| Cached sign-in | Local Windows sign-in for a user who has already signed in online. It does not cover first-time sign-in, new-device enrollment, password recovery, or live cloud authentication during an outage. |
+| RTO / RPO | Recovery time objective (how long a service can be down) and recovery point objective (how much data loss is acceptable). |
+| Business Premium | Microsoft 365 Business Premium, the bundle used as the common licensing baseline. |

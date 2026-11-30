@@ -7,8 +7,9 @@
     "docs/30-deployment/solution-3-implementation-action-plan.md",
     "docs/90-decisions/cloud-identity-migration-options.md",
     "docs/90-decisions/requirements.md",
-    "docs/README.md"
+    "docs/README.md",
+    "INTEGRATION.md"
   ],
-  "generatedAt": "09/22/2026 22:01:01",
-  "contentHash": "b9501b99ad400019ce4d14b7401617e892ed371465d7e7e2d79f72ede4241f25"
+  "generatedAt": "2026-11-30T21:34:00Z",
+  "contentHash": "4acca1ec0637a3a3a5d64be1854da0fbabdb4b8443f0bb969a58ffdf1b94eb32"
 }

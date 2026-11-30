@@ -515,7 +515,15 @@ $sourceAssets = Get-ChildItem -LiteralPath $docsRoot -Recurse -File
 if ($LayoutMode -eq "content") {
     $sourceAssets = $sourceAssets | Where-Object { $_.Extension -notin @(".md", ".html") }
 } else {
-    $sourceAssets = $sourceAssets | Where-Object { $_.Extension -ne ".md" }
+    # Previously generated pages carry the generator marker. Copying them here would
+    # overwrite the freshly rendered pages with stale output, so skip them. User-authored
+    # HTML without the marker is still copied as a source asset.
+    $sourceAssets = $sourceAssets | Where-Object {
+        $_.Extension -ne ".md" -and -not (
+            $_.Extension -eq ".html" -and
+            (Get-Content -LiteralPath $_.FullName -Raw) -match 'GENERATED_DOCUMENTATION_SITE'
+        )
+    }
 }
 foreach ($asset in $sourceAssets) {
     $relativeAsset = [System.IO.Path]::GetRelativePath($docsRoot, $asset.FullName)

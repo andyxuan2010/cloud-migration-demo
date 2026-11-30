@@ -7,7 +7,7 @@
   <meta name="description" content="Architecture and requirements guidance for moving a small-business Windows environment from on-premises Active Directory to cloud-native identity, endpoint, and desktop services.">
   <meta name="color-scheme" content="light dark">
   <title>Cloud Migration Demo for Small Business · Cloud Migration Demo</title>
-  <link rel="stylesheet" href="../styles.css?v=639257110262405759">
+  <link rel="stylesheet" href="../styles.css?v=b7afcf1f6cfa">
 </head>
 <body data-index-path="../index.html">
   <header class="topbar">
@@ -86,6 +86,34 @@
 <td>Task-level execution checklist for Solution 3 AVD, including host pools, images, profiles, gates, recovery, and handover.</td>
 </tr>
 </tbody></table>
+<h3>Where to start</h3>
+<table><thead><tr>
+<th>If you are</th>
+<th>Start with</th>
+<th>Then read</th>
+</tr></thead><tbody>
+<tr>
+<td>Approving the direction</td>
+<td><a href="90-decisions/cloud-identity-migration-options.html">cloud identity migration options</a>, beginning with its executive summary</td>
+<td>Section 10 of the same document, then the <a href="90-decisions/requirements.html">requirements</a> acceptance criteria.</td>
+</tr>
+<tr>
+<td>Checking requirements coverage</td>
+<td><a href="90-decisions/requirements.html">requirements</a></td>
+<td>The architecture document for each solution under review.</td>
+</tr>
+<tr>
+<td>Designing or building the preferred solution</td>
+<td><a href="10-architecture/entra-id-intune-architecture.html">entra id intune architecture</a></td>
+<td><a href="30-deployment/solution-1-implementation-action-plan.html">solution 1 implementation action plan</a>.</td>
+</tr>
+<tr>
+<td>Evaluating a conditional alternative</td>
+<td><a href="10-architecture/google-workspace-gcpw-architecture.html">google workspace gcpw architecture</a> (Solution 2) or <a href="10-architecture/azure-virtual-desktop-architecture.html">azure virtual desktop architecture</a> (Solution 3)</td>
+<td>Section 10.2 of the options document, which lists the conditions for each alternative, and the <a href="30-deployment/solution-3-implementation-action-plan.html">solution 3 implementation action plan</a> for AVD.</td>
+</tr>
+</tbody></table>
+<p>Terms such as AD DS, GCPW, AVD, FSLogix, and RTO/RPO are defined in Appendix A of the options document.</p>
 <h2>Recommended direction</h2>
 <p><strong>Solution 1 — Microsoft Entra ID + Intune</strong> remains the preferred baseline for retaining local Windows productivity while improving identity, endpoint security, configuration, patching, encryption, application deployment, and AD DS retirement.</p>
 <p><strong>Solution 2 — Google Workspace + GCPW</strong> is a conditional Google-first alternative. It is appropriate only if the Windows control-gap pilot confirms that Google-native management and any approved supplemental controls meet the endpoint, security, recovery, and application requirements.</p>
@@ -263,6 +291,6 @@
   </article>
 </main>
 
-  <script src="../site.js?v=639257110262405759" defer></script>
+  <script src="../site.js?v=b7afcf1f6cfa" defer></script>
 </body>
 </html>
