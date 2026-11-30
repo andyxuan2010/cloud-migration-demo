@@ -23,3 +23,10 @@ the standalone build.
 `Build-DocsSite.ps1 -LayoutMode content` exposes the same format for custom
 output locations. Keep the normal no-argument build as the source for GitHub
 Pages so the child site retains its own navigation and footer there.
+
+The parent repository selects child refs by deployment environment. In the
+current integration, the parent dev environment builds this repository's
+`dev` branch, while production builds `main`. Merge content changes into
+`main` before releasing them to the parent production site. A child branch
+push does not itself trigger a parent deployment; run the parent workflow or
+configure a trusted cross-repository `demo-updated` dispatch.
