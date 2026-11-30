@@ -1,6 +1,8 @@
 [CmdletBinding()]
 param(
-    [string]$OutputDirectory = "_site"
+    [string]$OutputDirectory = "_site",
+    [ValidateSet("standalone", "content")]
+    [string]$LayoutMode = "standalone"
 )
 
 $ErrorActionPreference = "Stop"
@@ -401,6 +403,10 @@ function Render-Page {
         [bool]$IsHome
     )
     $prefix = Get-RootPrefix $RelativeOutput
+    if ($LayoutMode -eq "content") {
+        return "<div data-integrated-content data-page-title=`"$(Encode-Html $PageTitle)`">`n$Content`n</div>"
+    }
+
     $page = $template.Replace('{{DESCRIPTION}}', $siteDescription)
     $page = $page.Replace('{{PAGE_TITLE}}', (Encode-Html $PageTitle))
     $page = $page.Replace('{{SITE_TITLE}}', $siteTitle)
@@ -494,15 +500,28 @@ $searchIndex = @($pages | ForEach-Object {
     }
 }) | ConvertTo-Json -Depth 4
 Write-Utf8File (Join-Path $outputRoot "search-index.json") ($searchIndex + "`n")
-Copy-Item -LiteralPath (Join-Path $siteRoot "styles.css") -Destination (Join-Path $outputRoot "styles.css")
-Copy-Item -LiteralPath (Join-Path $siteRoot "site.js") -Destination (Join-Path $outputRoot "site.js")
-foreach ($asset in Get-ChildItem -LiteralPath $docsRoot -Recurse -File | Where-Object { $_.Extension -notmatch '^\.md$' }) {
+if ($LayoutMode -eq "content") {
+    $contentStyles = Get-Content -LiteralPath (Join-Path $siteRoot "styles.css") -Raw
+    $contentStyles = $contentStyles.Replace(":root", ":scope")
+    $contentStyles = $contentStyles.Replace('[data-theme="dark"]', ':scope[data-theme="dark"]')
+    Write-Utf8File (Join-Path $outputRoot "content.css") "@scope ([data-integrated-content]) {`n$contentStyles`n}`n"
+    Copy-Item -LiteralPath (Join-Path $siteRoot "site.js") -Destination (Join-Path $outputRoot "content.js")
+} else {
+    Copy-Item -LiteralPath (Join-Path $siteRoot "styles.css") -Destination (Join-Path $outputRoot "styles.css")
+    Copy-Item -LiteralPath (Join-Path $siteRoot "site.js") -Destination (Join-Path $outputRoot "site.js")
+    Write-Utf8File (Join-Path $outputRoot ".nojekyll") ""
+}
+$sourceAssets = Get-ChildItem -LiteralPath $docsRoot -Recurse -File
+if ($LayoutMode -eq "content") {
+    $sourceAssets = $sourceAssets | Where-Object { $_.Extension -notin @(".md", ".html") }
+} else {
+    $sourceAssets = $sourceAssets | Where-Object { $_.Extension -ne ".md" }
+}
+foreach ($asset in $sourceAssets) {
     $relativeAsset = [System.IO.Path]::GetRelativePath($docsRoot, $asset.FullName)
     $destinationAsset = Join-Path $outputRoot (Join-Path "docs" ($relativeAsset -replace '/', '\'))
     $destinationDirectory = Split-Path -Parent $destinationAsset
     New-Item -ItemType Directory -Path $destinationDirectory -Force | Out-Null
     Copy-Item -LiteralPath $asset.FullName -Destination $destinationAsset -Force
 }
-Write-Utf8File (Join-Path $outputRoot ".nojekyll") ""
-
 Write-Host "Built documentation site with $($pages.Count) pages at $outputRoot"

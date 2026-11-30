@@ -1,22 +1,23 @@
 (() => {
   "use strict";
 
+  const contentRoot = document.querySelector("[data-integrated-content]") || document.documentElement;
   const themeButton = document.getElementById("themeButton");
   const savedTheme = localStorage.getItem("docs-theme");
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  if (savedTheme === "dark" || (!savedTheme && prefersDark)) document.documentElement.dataset.theme = "dark";
+  if (savedTheme === "dark" || (!savedTheme && prefersDark)) contentRoot.dataset.theme = "dark";
 
   themeButton?.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
+    const next = contentRoot.dataset.theme === "dark" ? "light" : "dark";
+    contentRoot.dataset.theme = next;
     localStorage.setItem("docs-theme", next);
   });
 
-  const form = document.querySelector("[data-search-form]");
-  const input = document.querySelector("#site-search");
-  const cards = [...document.querySelectorAll("[data-search-card]")];
-  const categories = [...document.querySelectorAll("[data-category]")];
-  const empty = document.querySelector("[data-search-empty]");
+  const form = contentRoot.querySelector("[data-search-form]");
+  const input = contentRoot.querySelector("#site-search");
+  const cards = [...contentRoot.querySelectorAll("[data-search-card]")];
+  const categories = [...contentRoot.querySelectorAll("[data-category]")];
+  const empty = contentRoot.querySelector("[data-search-empty]");
   if (!form || !input || cards.length === 0) return;
 
   const params = new URLSearchParams(window.location.search);
