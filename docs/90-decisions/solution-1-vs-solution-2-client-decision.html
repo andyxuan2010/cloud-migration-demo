@@ -7,7 +7,7 @@
   <meta name="description" content="Architecture and requirements guidance for moving a small-business Windows environment from on-premises Active Directory to cloud-native identity, endpoint, and desktop services.">
   <meta name="color-scheme" content="light dark">
   <title>Azure/GCP Comparison — Side-by-Side and Business Assessment · Cloud Migration Demo</title>
-  <link rel="stylesheet" href="../../styles.css?v=dfdb03d18cbc">
+  <link rel="stylesheet" href="../../styles.css?v=e2423bf685c9">
 </head>
 <body data-index-path="../../index.html">
   <header class="topbar">
@@ -43,40 +43,35 @@
     <div class="markdown-body">
     <p><strong>Status:</strong> Proposed — pilot approval pending <strong>Date:</strong> 2026-12-17 <strong>Scope:</strong> Six initial users, up to ten company-owned Windows PCs, retirement of on-premises AD DS <strong>Decision owner:</strong> Business owner, supported by the implementation owner <strong>Related documents:</strong> <a href="requirements.html">Requirements</a>, <a href="cloud-identity-migration-options.html">Three-solution comparison</a>, <a href="../10-architecture/entra-id-intune-architecture.html">Solution 1 architecture</a>, <a href="../10-architecture/google-workspace-gcpw-architecture.html">Solution 2 architecture</a></p>
 <h2>1. Executive decision</h2>
-<p>Prioritize Solution 2 (Google Workspace Business Plus + Google Credential Provider for Windows [GCPW] + Google Windows device management) for a controlled pilot. Retain Solution 1 (Microsoft Entra ID Join + Intune) as the alternative if mandatory endpoint, security, recovery or operational requirements cannot be met economically using Google-native and compatible supplemental controls.</p>
+<p>Prioritize Solution 2 (Google Workspace + Google Credential Provider for Windows [GCPW] + Windows device management) for a controlled pilot. Retain Solution 1 (Microsoft Entra ID Join + Intune) as the alternative if mandatory endpoint, security, recovery or operational requirements cannot be met economically using Google-native and compatible supplemental controls.</p>
 <p>This revises the preferred <strong>pilot candidate</strong>, not the approved production architecture. The <a href="requirements.html">requirements</a> remain authoritative. No mandatory control is waived by this addendum.</p>
 <p>The central distinction is unified <strong>user credentials</strong> versus native Windows <strong>user and device identity</strong>. GCPW can provide centralized corporate Google-account sign-in across all ten PCs; Entra Join provides deeper native Windows integration, device trust, passwordless enterprise authentication and access-policy integration. The latter capabilities have value only when tied to a business requirement.</p>
 <p>Neither option requires a customer-managed cloud VM or replacement domain controller. Solution 2 requires neither a Google Cloud Platform project nor Azure infrastructure. Solution 1 does not technically require an Azure resource subscription for Entra Join and Intune alone; the subscription in the existing architecture is a project governance choice. Solution 3 (AVD) remains an exception requiring a separate centralized-desktop business case.</p>
 <h2>2. Business reassessment</h2>
-<p>The client stated:</p>
-<blockquote>We&#39;re already on <strong>Workspace Business Plus,</strong> which includes Windows sign-in through GCPW and device management. Everyone already works in Google, so one identity and one admin console would keep things simple. It would also avoid new Microsoft licences and the SAML setup/</blockquote>
+<p>The comparison should reflect the organization’s existing platform investments, licensing entitlements, Windows-management needs, application integrations, support model, and tolerance for operational complexity. Validate the current tenant and application requirements before selecting a pilot; do not assume a specific license, integration, or cost saving without confirming it.</p>
 <table><thead><tr>
-<th>Statement</th>
+<th>Decision factor</th>
 <th>Assessment</th>
 </tr></thead><tbody>
 <tr>
-<td>Business Plus includes GCPW and Windows management</td>
-<td>Confirmed by Google documentation [G1]. Verify assignments in the tenant.</td>
+<td>Existing platform investment</td>
+<td>Confirm which identity, collaboration, Office, endpoint-security, and backup services are already licensed and actively used. Compare incremental costs above those entitlements.</td>
 </tr>
 <tr>
-<td>Google is already the productivity platform</td>
-<td>Client-confirmed; supports retaining Google as authoritative directory.</td>
+<td>Windows identity</td>
+<td>GCPW connects Google authentication with local Windows accounts. Entra Join provides native Windows user and device identity. Select according to the required sign-in and device-trust capabilities.</td>
 </tr>
 <tr>
-<td>One identity</td>
-<td>Achievable for Google Workspace and GCPW Windows sign-in. Non-Google applications may require additional accounts or federation.</td>
+<td>Administration</td>
+<td>Compare the consoles and operating procedures needed for identity, Windows management, endpoint protection, backup, and remote support.</td>
 </tr>
 <tr>
-<td>One admin console</td>
-<td>Achievable for the primary Google identity and supported Windows management settings. Backup, endpoint protection and remote support may still require separate consoles.</td>
+<td>Application integration</td>
+<td>Inventory SaaS applications and determine whether they require SAML/OIDC federation, separate accounts, or automated provisioning.</td>
 </tr>
 <tr>
-<td>Avoid Microsoft licences</td>
-<td>No new Microsoft identity or MDM licence required for GCPW. Existing Windows, Office and security entitlements must be verified independently.</td>
-</tr>
-<tr>
-<td>Avoid SAML setup</td>
-<td>Avoids Entra-to-Google federation in the proposed Google-first model. Other SaaS applications may still need SAML/OIDC integration.</td>
+<td>Operating cost</td>
+<td>Compare licensing, supplemental controls, implementation, and routine support over the planning period. Verify Office and security rights independently.</td>
 </tr>
 </tbody></table>
 <h2>3. Authentication architectures</h2>
@@ -100,7 +95,7 @@
     G -.-&gt;|App-specific SSO if configured| T[Other SaaS applications]</pre>
 <p>GCPW authenticates against the managed Google account and maintains the associated Windows credentials. After AD retirement, PCs use a workgroup-style configuration rather than native cloud directory membership. Multiple corporate users can sign in to each PC if permitted, but only one user per PC enrolls it into Google Windows device management. Device-level settings apply across users; user-specific enrollment, reassignment and offboarding must be tested. Each user has a local profile on each PC; neither architecture provides roaming profiles by default. [G1–G3]</p>
 <h2>4. Identity and authentication capability comparison</h2>
-<p>Baseline: Entra ID P1 + Intune Plan 1 (within the proposed Business Premium bundle) versus existing Google Workspace Business Plus with GCPW. Impact labels are qualitative capability gaps, not measured incident probabilities.</p>
+<p>Baseline: Entra ID P1 + Intune Plan 1 (within the proposed Business Premium bundle) versus Google Workspace with GCPW. Impact labels are qualitative capability gaps, not measured incident probabilities.</p>
 <table><thead><tr>
 <th>Capability</th>
 <th>Solution 1</th>
@@ -158,7 +153,7 @@
 <tr>
 <td>Device-aware cloud access</td>
 <td>Entra Conditional Access using Intune compliance for supported resources</td>
-<td>Full Google Context-Aware Access not included in Business Plus</td>
+<td>Access depends on the Google Workspace edition and assigned entitlements</td>
 <td>Material if unmanaged/noncompliant devices must be denied access. [G4, M3]</td>
 </tr>
 <tr>
@@ -200,7 +195,7 @@
 </tbody></table>
 <h2>5. Material weaknesses and treatment</h2>
 <h3>5.1 Device trust and conditional access</h3>
-<p>Device management and application authorization are distinct. Business Plus can configure Windows settings but does not include the full Google Context-Aware Access entitlement. If corporate Gmail/Drive access must be denied from unmanaged or insecure devices, evaluate eligible Google Enterprise editions or Cloud Identity Premium and verify assignment, supported apps, device signals and commercial terms. Do not assume an edition upgrade is unnecessary or that it exactly replicates Entra compliance.</p>
+<p>Device management and application authorization are distinct. Google Workspace Windows-management and Context-Aware Access capabilities depend on the subscribed edition and assigned entitlements. If corporate Gmail/Drive access must be denied from unmanaged or insecure devices, evaluate eligible Google Enterprise editions or Cloud Identity Premium and verify assignment, supported apps, device signals and commercial terms. Do not assume an edition upgrade is unnecessary or that it exactly replicates Entra compliance.</p>
 <p>Entra ID P1 + Intune can enforce compliant-device access for supported Entra-protected resources. For Google Workspace via SAML, validate the actual federation path, browser/device claim support, session lifetime and bypass paths. Do not claim that Entra policies automatically protect every Google API, existing session or direct sign-in. Risk-based Entra Identity Protection controls may require P2; do not attribute them to P1 by default.</p>
 <h3>5.2 Passwordless authentication and credential synchronization</h3>
 <p>GCPW does not currently support passwordless Windows sign-in [G2]. It synchronizes the Google password with the Windows account [G3]. Test user-initiated password changes, administrator resets, offline devices, lost credentials and local recovery. Use strong 2SV and finite offline validity. Entra Join supports Windows Hello for Business, using device-bound credentials with suitable hardware and deployment policy [M4]. This is an architectural advantage, not a mandatory requirement unless the business approves it as such.</p>
@@ -374,6 +369,6 @@
 </main>
 
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
-  <script src="../../site.js?v=dfdb03d18cbc" defer></script>
+  <script src="../../site.js?v=e2423bf685c9" defer></script>
 </body>
 </html>
