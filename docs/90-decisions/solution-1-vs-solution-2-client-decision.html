@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- GENERATED_DOCUMENTATION_SITE -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Architecture and requirements guidance for moving a small-business Windows environment from on-premises Active Directory to cloud-native identity, endpoint, and desktop services.">
+  <meta name="color-scheme" content="light dark">
+  <title>Solution 1 vs. Solution 2 — Client Concern and Decision Addendum · Cloud Migration Demo</title>
+  <link rel="stylesheet" href="../../styles.css?v=e5725ca68600">
+</head>
+<body data-index-path="../../index.html">
+  <header class="topbar">
+    <nav class="global-nav" aria-label="Primary">
+      <a href="https://andyxuan.ca/">Home</a>
+      <a href="https://andyxuan.ca/docs/">▤ Library</a>
+      <a href="https://github.com/andyxuan2010/cloud-migration-demo" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <a class="brand" href="../../index.html" aria-label="Documentation home">
+      <span class="brand-mark" aria-hidden="true">CM</span>
+      <span class="brand-text">Cloud Migration Demo <small>CCOE Azure documentation</small></span>
+    </a>
+    <div class="header-tools">
+      <div class="language-switch" aria-label="Language selection">
+        <span class="active" aria-current="true">EN</span>
+        <span aria-disabled="true">FR</span>
+        <span aria-disabled="true">中</span>
+      </div>
+      <button class="icon-button" id="themeButton" type="button" aria-label="Toggle dark mode" title="Toggle color theme">◐</button>
+    </div>
+  </header>
+
+  <main class="reader-view">
+  <div class="reader-navigation">
+    <a class="back-button" href="../../index.html">← All documents</a>
+    <span class="reader-path">docs/90-decisions/solution-1-vs-solution-2-client-decision.md</span>
+  </div>
+  <article class="reader">
+    <div class="reader-tools">
+      <span class="file-label">docs/90-decisions/solution-1-vs-solution-2-client-decision.md</span>
+      <a class="github-link" href="https://github.com/andyxuan2010/cloud-migration-demo/blob/main/docs/90-decisions/solution-1-vs-solution-2-client-decision.md" target="_blank" rel="noopener">View source on GitHub ↗</a>
+    </div>
+    <div class="markdown-body">
+    <p><strong>Status:</strong> Proposed — pilot approval pending <strong>Date:</strong> 2026-12-17 <strong>Scope:</strong> Six initial users, up to ten company-owned Windows PCs, retirement of on-premises AD DS <strong>Decision owner:</strong> Business owner, supported by the implementation owner <strong>Related documents:</strong> <a href="requirements.html">Requirements</a>, <a href="cloud-identity-migration-options.html">Three-solution comparison</a>, <a href="../10-architecture/entra-id-intune-architecture.html">Solution 1 architecture</a>, <a href="../10-architecture/google-workspace-gcpw-architecture.html">Solution 2 architecture</a></p>
+<h2>1. Executive decision</h2>
+<p>Prioritize Solution 2 (Google Workspace Business Plus + Google Credential Provider for Windows [GCPW] + Google Windows device management) for a controlled pilot. Retain Solution 1 (Microsoft Entra ID Join + Intune) as the alternative if mandatory endpoint, security, recovery or operational requirements cannot be met economically using Google-native and compatible supplemental controls.</p>
+<p>This revises the preferred <strong>pilot candidate</strong>, not the approved production architecture. The <a href="requirements.html">requirements</a> remain authoritative. No mandatory control is waived by this addendum.</p>
+<p>The central distinction is unified <strong>user credentials</strong> versus native Windows <strong>user and device identity</strong>. GCPW can provide centralized corporate Google-account sign-in across all ten PCs; Entra Join provides deeper native Windows integration, device trust, passwordless enterprise authentication and access-policy integration. The latter capabilities have value only when tied to a business requirement.</p>
+<p>Neither option requires a customer-managed cloud VM or replacement domain controller. Solution 2 requires neither a Google Cloud Platform project nor Azure infrastructure. Solution 1 does not technically require an Azure resource subscription for Entra Join and Intune alone; the subscription in the existing architecture is a project governance choice. Solution 3 (AVD) remains an exception requiring a separate centralized-desktop business case.</p>
+<h2>2. Client feedback and interpretation</h2>
+<p>The client stated:</p>
+<blockquote>We&#39;re already on <strong>Workspace Business Plus,</strong> which includes Windows sign-in through GCPW and device management. Everyone already works in Google, so one identity and one admin console would keep things simple. It would also avoid new Microsoft licences and the SAML setup/</blockquote>
+<table><thead><tr>
+<th>Statement</th>
+<th>Assessment</th>
+</tr></thead><tbody>
+<tr>
+<td>Business Plus includes GCPW and Windows management</td>
+<td>Confirmed by Google documentation [G1]. Verify assignments in the tenant.</td>
+</tr>
+<tr>
+<td>Google is already the productivity platform</td>
+<td>Client-confirmed; supports retaining Google as authoritative directory.</td>
+</tr>
+<tr>
+<td>One identity</td>
+<td>Achievable for Google Workspace and GCPW Windows sign-in. Non-Google applications may require additional accounts or federation.</td>
+</tr>
+<tr>
+<td>One admin console</td>
+<td>Achievable for the primary Google identity and supported Windows management settings. Backup, endpoint protection and remote support may still require separate consoles.</td>
+</tr>
+<tr>
+<td>Avoid Microsoft licences</td>
+<td>No new Microsoft identity or MDM licence required for GCPW. Existing Windows, Office and security entitlements must be verified independently.</td>
+</tr>
+<tr>
+<td>Avoid SAML setup</td>
+<td>Avoids Entra-to-Google federation in the proposed Google-first model. Other SaaS applications may still need SAML/OIDC integration.</td>
+</tr>
+</tbody></table>
+<h2>3. Authentication architectures</h2>
+<h3>3.1 Solution 1 — Entra ID + Intune</h3>
+<pre><code class="language-mermaid">flowchart TD
+    U[Employee] --&gt; W[Entra-joined Windows PC]
+    W --&gt; E[Microsoft Entra ID]
+    I[Intune] --&gt; W
+    I --&gt;|Compliance signals| E
+    E --&gt;|Supported token-based SSO| M[Microsoft and Entra-integrated applications]
+    E --&gt;|SAML federation| G[Google Workspace]
+    E --&gt;|Supported Conditional Access| M</code></pre>
+<p>Entra is the authoritative workforce directory. Windows has a native organizational device identity; supported authentication flows use a Primary Refresh Token (PRT) and device/user claims. Intune manages Windows configuration and compliance. Entra Conditional Access evaluates applicable cloud resource access requests, not every local Windows unlock. Google Workspace remains a separate service and account store; SAML federation and lifecycle provisioning must be configured and tested separately. Existing Google sessions, alternate sign-in paths and application-specific behavior require explicit validation. [M1–M3]</p>
+<h3>3.2 Solution 2 — Google Workspace + GCPW</h3>
+<pre><code class="language-mermaid">flowchart TD
+    U[Employee] --&gt; C[GCPW on Windows PC]
+    C --&gt; G[Google Workspace identity and 2SV]
+    C --&gt;|Create or associate profile| W[Local Windows account and session]
+    G --&gt; S[Gmail, Drive, Docs and approved Google services]
+    A[Google Admin Windows management] --&gt;|Policies and device actions| W
+    G -.-&gt;|App-specific SSO if configured| T[Other SaaS applications]</code></pre>
+<p>GCPW authenticates against the managed Google account and maintains the associated Windows credentials. After AD retirement, PCs use a workgroup-style configuration rather than native cloud directory membership. Multiple corporate users can sign in to each PC if permitted, but only one user per PC enrolls it into Google Windows device management. Device-level settings apply across users; user-specific enrollment, reassignment and offboarding must be tested. Each user has a local profile on each PC; neither architecture provides roaming profiles by default. [G1–G3]</p>
+<h2>4. Identity and authentication capability comparison</h2>
+<p>Baseline: Entra ID P1 + Intune Plan 1 (within the proposed Business Premium bundle) versus existing Google Workspace Business Plus with GCPW. Impact labels are qualitative capability gaps, not measured incident probabilities.</p>
+<table><thead><tr>
+<th>Capability</th>
+<th>Solution 1</th>
+<th>Solution 2</th>
+<th>Practical significance</th>
+</tr></thead><tbody>
+<tr>
+<td>Central workforce identity</td>
+<td>Entra</td>
+<td>Google Workspace</td>
+<td>Both meet the core requirement.</td>
+</tr>
+<tr>
+<td>Windows sign-in across ten PCs</td>
+<td>Native Entra Join</td>
+<td>GCPW on every supported PC</td>
+<td>Both viable; pilot shared-PC behavior.</td>
+</tr>
+<tr>
+<td>Google SaaS SSO</td>
+<td>Configured federation</td>
+<td>Native Google workflow</td>
+<td>Google advantage.</td>
+</tr>
+<tr>
+<td>Windows security principal</td>
+<td>Entra-backed</td>
+<td>Associated local Windows account</td>
+<td>Different local authorization and recovery model.</td>
+</tr>
+<tr>
+<td>Native Windows device identity</td>
+<td>Entra device registration/join</td>
+<td>Google management record, not Entra Join</td>
+<td>Significant for device-aware access and Windows-native services.</td>
+</tr>
+<tr>
+<td>Passwordless enterprise Windows sign-in</td>
+<td>Windows Hello for Business with suitable hardware/configuration</td>
+<td>GCPW requires password; Google cloud passkeys do not provide equivalent Windows sign-in</td>
+<td>Material if passwordless Windows authentication is required. [G2, M4]</td>
+</tr>
+<tr>
+<td>OS-integrated SSO</td>
+<td>Entra PRT for supported flows</td>
+<td>Google sign-in/SSO; no Entra PRT from GCPW alone</td>
+<td>Low immediate impact for Google-centric use; higher for Microsoft applications. [M2]</td>
+</tr>
+<tr>
+<td>MFA</td>
+<td>Entra MFA; WHfB where configured</td>
+<td>Google 2SV during applicable online GCPW authentication</td>
+<td>Neither implies a fresh cloud MFA challenge at every unlock.</td>
+</tr>
+<tr>
+<td>Device-aware cloud access</td>
+<td>Entra Conditional Access using Intune compliance for supported resources</td>
+<td>Full Google Context-Aware Access not included in Business Plus</td>
+<td>Material if unmanaged/noncompliant devices must be denied access. [G4, M3]</td>
+</tr>
+<tr>
+<td>Password changes</td>
+<td>Native Entra flows; offline caching still matters</td>
+<td>Google-to-local Windows password synchronization</td>
+<td>Additional recovery cases for Google. [G3]</td>
+</tr>
+<tr>
+<td>Offline Windows sign-in</td>
+<td>Previously authenticated users may sign in using cached credentials</td>
+<td>Subject to GCPW offline-validity configuration and cached credentials</td>
+<td>Test expiry, outage and password-reset cases for both.</td>
+</tr>
+<tr>
+<td>User suspension</td>
+<td>Central cloud revocation</td>
+<td>Central cloud revocation</td>
+<td>Neither guarantees immediate offline local lockout.</td>
+</tr>
+<tr>
+<td>Shared PCs</td>
+<td>Intune shared-device capabilities</td>
+<td>Multiple GCPW users; one management enrollment user per PC</td>
+<td>Validate enrollment ownership and reassignment.</td>
+</tr>
+<tr>
+<td>Microsoft 365 / Azure access</td>
+<td>Native Entra identity integration</td>
+<td>Separate Microsoft identity or supported federation where required</td>
+<td>Depends on existing and future Microsoft workloads.</td>
+</tr>
+<tr>
+<td>Legacy AD protocols and roaming profiles</td>
+<td>Not a complete replacement</td>
+<td>Not a complete replacement</td>
+<td>Common remediation requirement.</td>
+</tr>
+</tbody></table>
+<h2>5. Material weaknesses and treatment</h2>
+<h3>5.1 Device trust and conditional access</h3>
+<p>Device management and application authorization are distinct. Business Plus can configure Windows settings but does not include the full Google Context-Aware Access entitlement. If corporate Gmail/Drive access must be denied from unmanaged or insecure devices, evaluate eligible Google Enterprise editions or Cloud Identity Premium and verify assignment, supported apps, device signals and commercial terms. Do not assume an edition upgrade is unnecessary or that it exactly replicates Entra compliance.</p>
+<p>Entra ID P1 + Intune can enforce compliant-device access for supported Entra-protected resources. For Google Workspace via SAML, validate the actual federation path, browser/device claim support, session lifetime and bypass paths. Do not claim that Entra policies automatically protect every Google API, existing session or direct sign-in. Risk-based Entra Identity Protection controls may require P2; do not attribute them to P1 by default.</p>
+<h3>5.2 Passwordless authentication and credential synchronization</h3>
+<p>GCPW does not currently support passwordless Windows sign-in [G2]. It synchronizes the Google password with the Windows account [G3]. Test user-initiated password changes, administrator resets, offline devices, lost credentials and local recovery. Use strong 2SV and finite offline validity. Entra Join supports Windows Hello for Business, using device-bound credentials with suitable hardware and deployment policy [M4]. This is an architectural advantage, not a mandatory requirement unless the business approves it as such.</p>
+<h3>5.3 Local authorization, shared devices and offboarding</h3>
+<p>Google group membership is not automatically equivalent to Windows security groups or traditional domain ACLs. Review local file permissions, local administrators, network shares and application authorization. Do not assume a suspended Google account immediately loses access to an offline Windows session. Define device return, session/token revocation, local account containment and supported remote actions. Apply the same offline-access caveat to Entra.</p>
+<h3>5.4 Endpoint management and security</h3>
+<table><thead><tr>
+<th>Control</th>
+<th>Solution 1 capability</th>
+<th>Solution 2 treatment</th>
+</tr></thead><tbody>
+<tr>
+<td>BitLocker</td>
+<td>Policy and Entra recovery-key escrow</td>
+<td>Google supports encryption settings; prove central key escrow and retrieval or supply secure alternative. [G5]</td>
+</tr>
+<tr>
+<td>Local administrator</td>
+<td>Standard-user controls and Windows LAPS</td>
+<td>Enforce standard users; implement unique automatically rotated support passwords or approved equivalent.</td>
+</tr>
+<tr>
+<td>Windows updates</td>
+<td>Update rings, deadlines and reporting</td>
+<td>Validate deadlines, feature upgrade workflow, failure visibility and remediation.</td>
+</tr>
+<tr>
+<td>Application distribution</td>
+<td>Intune MSI/Win32 and other supported deployment types</td>
+<td>Validate required MSI/custom settings and any non-MSI installers; repeatable documented installation may meet the requirement.</td>
+</tr>
+<tr>
+<td>Device replacement</td>
+<td>Autopilot where supported and configured</td>
+<td>Document Windows preparation, Chrome/GCPW installation, enrollment, apps and restoration; measure actual recovery time.</td>
+</tr>
+<tr>
+<td>Threat protection</td>
+<td>Defender for Business under proposed Business Premium</td>
+<td>Verify existing centrally monitored AV/EDR or price compatible supplemental protection. GCPW itself is not EDR.</td>
+</tr>
+<tr>
+<td>Inventory and response</td>
+<td>Intune compliance, inventory and remote actions</td>
+<td>Verify device reports, action semantics, offline delivery and alerting.</td>
+</tr>
+<tr>
+<td>Remote support</td>
+<td>Approved support tool; additional licensing may apply</td>
+<td>Approved authenticated support tool; additional licensing may apply.</td>
+</tr>
+</tbody></table>
+<p>Do not deploy two competing Windows MDM authorities. Validate vendor support for the exact GCPW, management, security and remote-support combination before deployment. Prefer one supplemental platform where necessary; avoid custom scripts or multiple products that defeat the simplicity objective. [G1, M5–M6]</p>
+<h2>6. Cost and effort reassessment</h2>
+<p>The earlier documents imposed six Microsoft 365 Business Premium with Teams subscriptions as a common portfolio baseline, including Solution 2. That was a modeling assumption, not a GCPW prerequisite. The client feedback justifies reopening that assumption.</p>
+<p>Use incremental costs above the existing Google Workspace subscription, which is retained in both scenarios. The following is an illustration using the existing repository planning prices, not a new vendor quotation. All amounts CAD, pre-tax, six users.</p>
+<table><thead><tr>
+<th>Item</th>
+<th>Solution 1</th>
+<th>Solution 2</th>
+</tr></thead><tbody>
+<tr>
+<td>Additional identity/MDM subscription in proposed baseline</td>
+<td>$178.80/month (Business Premium bundle including Office and Defender)</td>
+<td>$0 for GCPW and Google management, assuming existing eligible assignments</td>
+</tr>
+<tr>
+<td>Independent backup allowance</td>
+<td>$50–100/month</td>
+<td>$50–100/month</td>
+</tr>
+<tr>
+<td>Other Office/security/MDM/access-control licensing</td>
+<td>Verify existing rights; avoid double-counting bundle</td>
+<td>TBD after entitlement review and gap analysis</td>
+</tr>
+<tr>
+<td>Baseline implementation</td>
+<td>36–54 hours</td>
+<td>30–46 hours</td>
+</tr>
+<tr>
+<td>One-time implementation at $125–150/hour</td>
+<td>$4,500–8,100</td>
+<td>$3,750–6,900</td>
+</tr>
+<tr>
+<td>Routine support estimate from existing design</td>
+<td>3–5 hours/month</td>
+<td>3–6 hours/month</td>
+</tr>
+</tbody></table>
+<p>The existing effort estimates include foundation work and must be re-estimated if the Microsoft baseline or Azure governance scope is removed. Support estimates are not guarantees; benchmark against NFR-04 (approximately four hours/month excluding incidents and projects).</p>
+<p>At the original $29.80/user/month planning rate, avoiding six new Business Premium subscriptions saves $178.80/month, $2,145.60/year or $6,436.80 over three years before supplemental costs. This is a gross licensing difference, not net savings or full TCO.</p>
+<p>Three-year incremental TCO formula:</p>
+<p><code>Implementation + 36 &#215; (incremental licences + backup + endpoint tools + support + cloud consumption) + hardware replacement + other approved costs</code></p>
+<p>Compare equivalent required controls. If extra Google licensing, security tooling and support collectively exceed the Microsoft alternative&#39;s incremental cost, revisit the decision. Obtain current Canadian quotations and confirm Office activation rights before procurement. Consider standalone Microsoft licensing alternatives where they meet all selected requirements; Business Premium is not the only possible Entra/Intune licensing model.</p>
+<h2>7. Proposed response to the client</h2>
+<blockquote>Your existing Google Workspace Business Plus subscription makes the Google-first solution a strong candidate. GCPW can centralize Windows sign-in across all ten PCs using your existing Google accounts, without introducing Entra ID or Microsoft-to-Google SAML federation.</blockquote>
+<blockquote></blockquote>
+<blockquote>The distinction is that GCPW integrates Google authentication with local Windows accounts, whereas Entra Join provides native Windows user and device identity. With Google we would have less integrated Windows passwordless authentication, device-based access enforcement, automated provisioning and endpoint security management. Business Plus includes Windows management but not Google&#39;s full Context-Aware Access capability.</blockquote>
+<blockquote></blockquote>
+<blockquote>These differences may not justify additional Microsoft licensing for your environment. I recommend piloting GCPW and Google Windows management on one PC, validating encryption and recovery keys, patching, local administrator controls, endpoint protection, offboarding and device recovery. If the existing subscription and security tools satisfy our requirements, we can proceed with the Google-first approach. If not, we can compare the cost of closing the identified gaps against Entra ID and Intune.</blockquote>
+<h2>8. Pilot acceptance and decision gates</h2>
+<p>Use one representative user and one non-critical Windows 11 Pro PC, plus a second user for shared-PC testing. Keep the AD server available throughout the pilot and rollback period.</p>
+<table><thead><tr>
+<th>Test</th>
+<th>Requirements reference</th>
+<th>Acceptance evidence</th>
+<th>Status</th>
+</tr></thead><tbody>
+<tr>
+<td>Corporate GCPW sign-in and 2SV; reject unapproved domains</td>
+<td>IAM-01, IAM-04</td>
+<td>Successful/denied sign-in records</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>Password change, reset, offline validity and recovery</td>
+<td>IAM-11, STB-06</td>
+<td>Test cases and measured continuity</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>Shared PC sign-in, enrollment ownership and reassignment</td>
+<td>END-04, BUS-06</td>
+<td>Two users; policy scope and enrollment records</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>Account suspension, token revocation, offline containment and remote actions</td>
+<td>IAM-10, END-14</td>
+<td>Documented online/offline results and residual risk</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>Managed/unmanaged cloud access</td>
+<td>IAM-14, SEC-01</td>
+<td>Test required access rules; price eligible upgrade if needed</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>BitLocker encryption and central key retrieval</td>
+<td>END-05</td>
+<td>Successful recovery test with authorized administrator</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>Antivirus/EDR, firewall and alert routing</td>
+<td>END-06, SEC-03</td>
+<td>Central status and test alert</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>Update enforcement and failure reporting</td>
+<td>END-07, END-08</td>
+<td>Patch evidence and exception handling</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>Standard user and managed support administrator</td>
+<td>END-09, END-10</td>
+<td>Elevation restrictions and unique credential rotation evidence</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>Required software, Office activation and peripherals</td>
+<td>END-12, END-16, APP-04, APP-05</td>
+<td>Application and peripheral acceptance results</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>Replacement-PC provisioning and data restoration</td>
+<td>BUS-04, END-17, DAT-07</td>
+<td>Measured rebuild/restore; compare approved recovery objectives</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>Backup and administrative recovery</td>
+<td>IAM-06, DAT-04, DAT-07</td>
+<td>Sample restore and separately protected emergency accounts</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>AD dependency removal</td>
+<td>DIS-02–06, APP-03, NET-02–03</td>
+<td>GPO and dependency register; controlled shutdown test before final retirement</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>Three-year cost and support assessment</td>
+<td>CST-01, CST-05, NFR-04</td>
+<td>Updated cost register and operating procedure</td>
+<td>Pending</td>
+</tr>
+</tbody></table>
+<p><strong>Go:</strong> All mandatory controls pass or have formally approved risk waivers; cost, support effort, recovery and user experience are acceptable.</p>
+<p><strong>Conditional go:</strong> A supported supplemental control or Google entitlement upgrade resolves a defined gap; re-test and approve incremental TCO before rollout.</p>
+<p><strong>No-go:</strong> A mandatory control cannot be satisfied or accepted; a required application depends on unresolved AD services; or the supplemental operating model is more costly/complex than the Microsoft alternative. Reassess Solution 1 or remediate the dependency first.</p>
+<h2>9. Open decisions</h2>
+<p>Existing Office, Windows, security, backup and support licences; actual GPO/server-role dependencies; shared-PC assignment model; required device-based access restrictions; cyber-insurance obligations; recovery objectives; and final three-year TCO remain unverified. No production rollout or domain controller retirement is authorized by this document.</p>
+<h2>10. Official references</h2>
+<p>Product documentation checked on 2026-12-17. Verify tenant-specific entitlements, support and commercial terms again before procurement.</p>
+<ul>
+<li><strong>G1</strong> — Google: <a href="https://knowledge.workspace.google.com/admin/devices/overview-enhanced-desktop-security-for-windows">Enhanced desktop security for Windows</a>.</li>
+<li><strong>G2</strong> — Google: <a href="https://knowledge.workspace.google.com/admin/devices/faq-for-gcpw">FAQ for GCPW</a>.</li>
+<li><strong>G3</strong> — Google: <a href="https://knowledge.workspace.google.com/admin/devices/prepare-to-install-gcpw">Prepare to install GCPW</a> and <a href="https://knowledge.workspace.google.com/admin/devices/install-google-credential-provider-for-windows">installation instructions</a>.</li>
+<li><strong>G4</strong> — Google: <a href="https://knowledge.workspace.google.com/admin/security/protect-your-business-with-context-aware-access">Context-Aware Access and supported editions</a>.</li>
+<li><strong>G5</strong> — Google: <a href="https://knowledge.workspace.google.com/admin/devices/configure-bitlocker-on-windows-10-or-11-devices">Configure BitLocker</a>.</li>
+<li><strong>M1</strong> — Microsoft: <a href="https://learn.microsoft.com/en-us/entra/identity/devices/concept-directory-join">Entra joined devices</a>.</li>
+<li><strong>M2</strong> — Microsoft: <a href="https://learn.microsoft.com/en-us/entra/identity/devices/concept-primary-refresh-token">Primary Refresh Token</a>.</li>
+<li><strong>M3</strong> — Microsoft: <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-device-compliance">Require device compliance with Conditional Access</a>.</li>
+<li><strong>M4</strong> — Microsoft: <a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-planning-guide">Plan Windows Hello for Business</a>.</li>
+<li><strong>M5</strong> — Microsoft: <a href="https://learn.microsoft.com/en-us/intune/solutions/cloud-native-endpoints/cloud-native-windows-endpoints">Cloud-native Windows endpoints with Intune</a>.</li>
+<li><strong>M6</strong> — Microsoft: <a href="https://learn.microsoft.com/en-us/mem/intune/protect/windows-laps-overview">Windows LAPS with Intune</a>.</li>
+</ul>
+<p><strong>Conclusion:</strong> GCPW is a viable centralized Windows authentication solution for this Google-centric business. Prefer it if the pilot proves that mandatory security, endpoint management, recovery and operational outcomes can be met without disproportionate supplemental complexity. Entra ID + Intune remains the stronger native Windows control plane, not an automatic business requirement.</p>
+
+    </div>
+  </article>
+</main>
+
+  <script src="../../site.js?v=e5725ca68600" defer></script>
+</body>
+</html>

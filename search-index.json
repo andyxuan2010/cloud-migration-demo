@@ -25,6 +25,11 @@
     "summary": "**Design scope:** 6-10 Windows 11 PCs, six initial users, small-business LAN, Google Workspace-centered SaaS, Microsoft Office, and removal of the on-premises Active Directory Domain Serv…"
   },
   {
+    "title": "Solution 1 vs. Solution 2 — Client Concern and Decision Addendum",
+    "path": "docs/90-decisions/solution-1-vs-solution-2-client-decision.html",
+    "summary": "**Status:** Proposed — pilot approval pending"
+  },
+  {
     "title": "Solution 2 — Google Workspace + GCPW + Windows Device Management",
     "path": "docs/10-architecture/google-workspace-gcpw-architecture.html",
     "summary": "**Design scope:** 10 Windows PCs, six initial users, small-business LAN, Google Workspace-centered SaaS, Microsoft Office, and removal of the on-premises Active Directory Domain Services…"
