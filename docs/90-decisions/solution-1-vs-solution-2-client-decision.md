@@ -16,7 +16,7 @@ The central distinction is unified **user credentials** versus native Windows **
 
 Neither option requires a customer-managed cloud VM or replacement domain controller. Solution 2 requires neither a Google Cloud Platform project nor Azure infrastructure. Solution 1 does not technically require an Azure resource subscription for Entra Join and Intune alone; the subscription in the existing architecture is a project governance choice. Solution 3 (AVD) remains an exception requiring a separate centralized-desktop business case.
 
-## 2. Client feedback and interpretation
+## 2. Business reassessment
 
 The client stated:
 
