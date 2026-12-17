@@ -35,7 +35,7 @@ The Google Workspace license fee, Azure consumption (except the AVD estimates), 
 4. Test cached sign-in for every assigned user and device, and establish two protected emergency accounts.
 5. Complete backup, a sample restore, and a rollback plan before any broad cutover.
 
-**How to read this document:** Decision-makers should read this summary, section 8 (comparative assessment), and section 10 (recommendation). The focused business comparison of Solutions 1 and 2 is in the [Microsoft Entra ID + Intune vs. Google Workspace + GCPW business assessment](solution-1-vs-solution-2-client-decision.md). Architects and implementers should read sections 4 to 7 and the matching architecture and action-plan documents. Terms are defined in Appendix A (glossary).
+**How to read this document:** Decision-makers should read this summary, section 8 (comparative assessment), and section 10 (recommendation). The focused business comparison of Solutions 1 and 2 is in the [Microsoft Entra ID + Intune vs. Google Workspace + GCPW business assessment](entra-id-intune-vs-google-workspace-gcpw-business-assessment.md). Architects and implementers should read sections 4 to 7 and the matching architecture and action-plan documents. Terms are defined in Appendix A (glossary).
 
 ## 1. Purpose
 

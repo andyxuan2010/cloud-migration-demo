@@ -1,4 +1,4 @@
-# Microsoft Entra ID + Intune vs. Google Workspace + GCPW: Side-by-Side Business Assessment
+# Microsoft Entra ID + Intune vs. Google Workspace + GCPW: Business Assessment
 
 **Status:** Proposed — pilot approval pending  
 **Date:** 2026-12-17  
