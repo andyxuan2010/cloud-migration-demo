@@ -7,7 +7,7 @@
   <meta name="description" content="Architecture and requirements guidance for moving a small-business Windows environment from on-premises Active Directory to cloud-native identity, endpoint, and desktop services.">
   <meta name="color-scheme" content="light dark">
   <title>Solution 1 vs. Solution 2 — Client Concern and Decision Addendum · Cloud Migration Demo</title>
-  <link rel="stylesheet" href="../../styles.css?v=3afe4166803a">
+  <link rel="stylesheet" href="../../styles.css?v=b1840d9d6789">
 </head>
 <body data-index-path="../../index.html">
   <header class="topbar">
@@ -81,23 +81,23 @@
 </tbody></table>
 <h2>3. Authentication architectures</h2>
 <h3>3.1 Solution 1 — Entra ID + Intune</h3>
-<pre><code class="language-mermaid">flowchart TD
+<pre class="mermaid">flowchart TD
     U[Employee] --&gt; W[Entra-joined Windows PC]
     W --&gt; E[Microsoft Entra ID]
     I[Intune] --&gt; W
     I --&gt;|Compliance signals| E
     E --&gt;|Supported token-based SSO| M[Microsoft and Entra-integrated applications]
     E --&gt;|SAML federation| G[Google Workspace]
-    E --&gt;|Supported Conditional Access| M</code></pre>
+    E --&gt;|Supported Conditional Access| M</pre>
 <p>Entra is the authoritative workforce directory. Windows has a native organizational device identity; supported authentication flows use a Primary Refresh Token (PRT) and device/user claims. Intune manages Windows configuration and compliance. Entra Conditional Access evaluates applicable cloud resource access requests, not every local Windows unlock. Google Workspace remains a separate service and account store; SAML federation and lifecycle provisioning must be configured and tested separately. Existing Google sessions, alternate sign-in paths and application-specific behavior require explicit validation. [M1–M3]</p>
 <h3>3.2 Solution 2 — Google Workspace + GCPW</h3>
-<pre><code class="language-mermaid">flowchart TD
+<pre class="mermaid">flowchart TD
     U[Employee] --&gt; C[GCPW on Windows PC]
     C --&gt; G[Google Workspace identity and 2SV]
     C --&gt;|Create or associate profile| W[Local Windows account and session]
     G --&gt; S[Gmail, Drive, Docs and approved Google services]
     A[Google Admin Windows management] --&gt;|Policies and device actions| W
-    G -.-&gt;|App-specific SSO if configured| T[Other SaaS applications]</code></pre>
+    G -.-&gt;|App-specific SSO if configured| T[Other SaaS applications]</pre>
 <p>GCPW authenticates against the managed Google account and maintains the associated Windows credentials. After AD retirement, PCs use a workgroup-style configuration rather than native cloud directory membership. Multiple corporate users can sign in to each PC if permitted, but only one user per PC enrolls it into Google Windows device management. Device-level settings apply across users; user-specific enrollment, reassignment and offboarding must be tested. Each user has a local profile on each PC; neither architecture provides roaming profiles by default. [G1–G3]</p>
 <h2>4. Identity and authentication capability comparison</h2>
 <p>Baseline: Entra ID P1 + Intune Plan 1 (within the proposed Business Premium bundle) versus existing Google Workspace Business Plus with GCPW. Impact labels are qualitative capability gaps, not measured incident probabilities.</p>
@@ -373,6 +373,7 @@
   </article>
 </main>
 
-  <script src="../../site.js?v=3afe4166803a" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+  <script src="../../site.js?v=b1840d9d6789" defer></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
   <meta name="description" content="Architecture and requirements guidance for moving a small-business Windows environment from on-premises Active Directory to cloud-native identity, endpoint, and desktop services.">
   <meta name="color-scheme" content="light dark">
   <title>Cloud Identity and Desktop Modernization Options · Cloud Migration Demo</title>
-  <link rel="stylesheet" href="../../styles.css?v=3afe4166803a">
+  <link rel="stylesheet" href="../../styles.css?v=b1840d9d6789">
 </head>
 <body data-index-path="../../index.html">
   <header class="topbar">
@@ -422,7 +422,7 @@
 </ul>
 <h2>5. Solution 1 — Microsoft Entra ID Join and Microsoft Intune</h2>
 <h3>5.1 Target architecture</h3>
-<pre><code class="language-mermaid">flowchart TD
+<pre class="mermaid">flowchart TD
     U[&quot;6 users&quot;] --&gt; E[&quot;Microsoft Entra ID&quot;]
     E --&gt; P[&quot;MFA and Conditional Access&quot;]
     E --&gt; G[&quot;Google Workspace SSO&quot;]
@@ -430,7 +430,7 @@
     I[&quot;Microsoft Intune&quot;] --&gt; D
     D --&gt; A[&quot;Office, Drive, SaaS apps&quot;]
     AZ[&quot;Company Azure subscription&quot;] -. &quot;governance/billing&quot; .- E
-    O[&quot;Optional Azure VM / Arc&quot;] -. &quot;approved add-on&quot; .- AZ</code></pre>
+    O[&quot;Optional Azure VM / Arc&quot;] -. &quot;approved add-on&quot; .- AZ</pre>
 <p>Microsoft Entra ID becomes the authoritative workforce identity and Windows sign-in platform. Each PC is removed from the AD DS domain, joined directly to Entra ID, and enrolled in Intune. Intune replaces required GPO functions with configuration profiles, compliance policies, application deployment, update rings, security baselines, BitLocker management, and remote actions.</p>
 <p>Google Workspace remains the primary email and collaboration platform. Entra ID can provide SAML single sign-on and automated provisioning to Google Workspace, subject to detailed configuration and testing. The user objects must be matched carefully to avoid duplicate accounts or incorrect file ownership.</p>
 <p>See the detailed <a href="../images/entra_id_google_authentication_workflow.svg">Solution 1 user sign-in and authentication workflow</a>. The sequence is Entra Windows sign-in, MFA/Conditional Access, Intune compliance evaluation, local Windows session creation, and approved SAML/provisioning access to Google Workspace.</p>
@@ -523,7 +523,7 @@
 <p>The six-user baseline license/platform estimate is <strong>CAD 228.80–278.80/month</strong> (Business Premium with Teams plus backup), or <strong>CAD 2,745.60–3,345.60/year</strong>. The optional Google Workspace license is not included. Routine maintenance is approximately <strong>CAD 375–750/month</strong> (3–5 hours); if Azure resources or frequent application packaging and incident support are added, budget approximately <strong>CAD 625–1,200/month</strong>.</p>
 <h2>6. Solution 2 — Google Workspace with GCPW and Windows device management</h2>
 <h3>6.1 Target architecture</h3>
-<pre><code class="language-mermaid">flowchart TD
+<pre class="mermaid">flowchart TD
     U[&quot;6 users&quot;] --&gt; G[&quot;Google Workspace identity&quot;]
     G --&gt; M[&quot;MFA and access policies&quot;]
     G --&gt; W[&quot;GCPW Windows sign-in&quot;]
@@ -531,7 +531,7 @@
     W --&gt; D
     D --&gt; A[&quot;Gmail, Drive, Office, SaaS apps&quot;]
     B[&quot;Microsoft 365 Business Premium baseline&quot;] -. &quot;Office/Defender/tenant boundary&quot; .- D
-    AZ[&quot;Optional Azure subscription&quot;] -. &quot;governance only&quot; .- B</code></pre>
+    AZ[&quot;Optional Azure subscription&quot;] -. &quot;governance only&quot; .- B</pre>
 <p>Google Workspace becomes the authoritative identity. Google Credential Provider for Windows (GCPW) allows users to sign in to Windows using their organizational Google Account. Google&#39;s enhanced desktop security features provide Windows settings and device-management capabilities through the Google Admin console.</p>
 <p>The PCs are not joined to a traditional Windows domain. This is a cloud-first, workgroup-style design with Google identity integration. It is viable only when the organization has simple endpoint requirements and no remaining dependency on AD DS protocols or domain features.</p>
 <p>See the detailed <a href="../images/google_gcpw_authentication_workflow.svg">Solution 2 user sign-in and authentication workflow</a>. The sequence is GCPW sign-in, Google Workspace authentication and 2-Step Verification/policy evaluation, Windows profile creation, optional Google Windows-management enrollment, and access to Google services. Google Workspace remains authoritative; Microsoft Entra ID is not the Solution 2 identity control plane.</p>
@@ -615,7 +615,7 @@
 <p>The six-user comparable baseline is <strong>CAD 228.80–278.80/month</strong> (Microsoft 365 Business Premium with Teams plus backup). This excludes the Google Workspace license fee and supplemental endpoint/RMM tooling, even though the Google entitlement remains required if Solution 2 is selected. Routine maintenance is approximately <strong>CAD 375–900/month</strong> (3–6 hours).</p>
 <h2>7. Solution 3 — Azure Virtual Desktop with office PCs as terminals</h2>
 <h3>7.1 Target architecture</h3>
-<pre><code class="language-mermaid">flowchart TD
+<pre class="mermaid">flowchart TD
     T[&quot;Office PCs or thin clients&quot;] --&gt; A[&quot;Azure Virtual Desktop service&quot;]
     E[&quot;Microsoft Entra ID and MFA&quot;] --&gt; A
     A --&gt; H[&quot;Pooled Windows 11 session hosts&quot;]
@@ -623,7 +623,7 @@
     H --&gt; S[&quot;Office, browser, Drive and SaaS apps&quot;]
     I[&quot;Intune, image and monitoring&quot;] --&gt; H
     B[&quot;Microsoft 365 Business Premium with Teams&quot;] -. &quot;user baseline&quot; .- E
-    AZ[&quot;Company Azure subscription&quot;] --&gt; A</code></pre>
+    AZ[&quot;Company Azure subscription&quot;] --&gt; A</pre>
 <p>Users connect from the office PCs to a centrally managed Azure Virtual Desktop (AVD) environment. Applications are installed in a standard Windows 11 Enterprise multi-session image. User profiles are stored in FSLogix profile containers, normally on Azure Files. The local office PCs act primarily as secured access devices.</p>
 <p>For six office users, the baseline is a pooled host pool rather than six dedicated virtual machines. One correctly sized session host may support normal office work, but it is a single point of failure. A production design should allow a second host for maintenance and recovery, with autoscale controlling runtime where appropriate.</p>
 <p>See the detailed <a href="../images/avd_entra_authentication_workflow.svg">Solution 3 user sign-in and authentication workflow</a>. The sequence is access-terminal sign-in, Entra MFA/Conditional Access and license-token evaluation, AVD workspace/broker authorization, session-host connection, and FSLogix profile/application attachment. Google Workspace is accessed in the hosted session when retained.</p>
@@ -1095,6 +1095,7 @@
   </article>
 </main>
 
-  <script src="../../site.js?v=3afe4166803a" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+  <script src="../../site.js?v=b1840d9d6789" defer></script>
 </body>
 </html>
