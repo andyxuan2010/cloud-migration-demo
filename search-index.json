@@ -1,5 +1,10 @@
 [
   {
+    "title": "Azure/GCP Comparison — Side-by-Side and Business Assessment",
+    "path": "docs/90-decisions/solution-1-vs-solution-2-client-decision.html",
+    "summary": "**Status:** Proposed — pilot approval pending"
+  },
+  {
     "title": "Cloud Identity and Desktop Modernization Options",
     "path": "docs/90-decisions/cloud-identity-migration-options.html",
     "summary": "**Document status:** Draft v0.1"
@@ -23,11 +28,6 @@
     "title": "Solution 1 — Microsoft Entra ID + Microsoft Intune",
     "path": "docs/10-architecture/entra-id-intune-architecture.html",
     "summary": "**Design scope:** 6-10 Windows 11 PCs, six initial users, small-business LAN, Google Workspace-centered SaaS, Microsoft Office, and removal of the on-premises Active Directory Domain Serv…"
-  },
-  {
-    "title": "Solution 1 vs. Solution 2 — Client Concern and Decision Addendum",
-    "path": "docs/90-decisions/solution-1-vs-solution-2-client-decision.html",
-    "summary": "**Status:** Proposed — pilot approval pending"
   },
   {
     "title": "Solution 2 — Google Workspace + GCPW + Windows Device Management",
