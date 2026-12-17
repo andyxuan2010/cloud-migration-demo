@@ -80,7 +80,7 @@ Baseline: Entra ID P1 + Intune Plan 1 (within the proposed Business Premium bund
 | Microsoft 365 / Azure access | Native Entra identity integration | Separate Microsoft identity or supported federation where required | Depends on existing and future Microsoft workloads. |
 | Legacy AD protocols and roaming profiles | Not a complete replacement | Not a complete replacement | Common remediation requirement. |
 
-## 5. Material weaknesses and treatment
+## 5. Capability gaps and how to address them
 
 ### 5.1 Device trust and conditional access
 
