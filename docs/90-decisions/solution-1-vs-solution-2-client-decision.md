@@ -1,20 +1,20 @@
-# Azure/GCP Comparison — Side-by-Side and Business Assessment
+# Microsoft Entra ID + Intune vs. Google Workspace + GCPW: Side-by-Side Business Assessment
 
 **Status:** Proposed — pilot approval pending  
 **Date:** 2026-12-17  
 **Scope:** Six initial users, up to ten company-owned Windows PCs, retirement of on-premises AD DS  
 **Decision owner:** Business owner, supported by the implementation owner  
-**Related documents:** [Requirements](requirements.md), [Three-solution comparison](cloud-identity-migration-options.md), [Solution 1 architecture](../10-architecture/entra-id-intune-architecture.md), [Solution 2 architecture](../10-architecture/google-workspace-gcpw-architecture.md)
+**Related documents:** [Requirements](requirements.md), [Three-solution comparison](cloud-identity-migration-options.md), [Microsoft Entra ID + Intune architecture](../10-architecture/entra-id-intune-architecture.md), [Google Workspace + GCPW architecture](../10-architecture/google-workspace-gcpw-architecture.md)
 
 ## 1. Executive decision
 
-Prioritize Solution 2 (Google Workspace + Google Credential Provider for Windows [GCPW] + Windows device management) for a controlled pilot. Retain Solution 1 (Microsoft Entra ID Join + Intune) as the alternative if mandatory endpoint, security, recovery or operational requirements cannot be met economically using Google-native and compatible supplemental controls.
+Prioritize the Google Workspace + GCPW + Windows device-management approach for a controlled pilot. Retain Microsoft Entra ID Join + Intune as the alternative if mandatory endpoint, security, recovery or operational requirements cannot be met economically using Google-native and compatible supplemental controls.
 
 This revises the preferred **pilot candidate**, not the approved production architecture. The [requirements](requirements.md) remain authoritative. No mandatory control is waived by this addendum.
 
 The central distinction is unified **user credentials** versus native Windows **user and device identity**. GCPW can provide centralized corporate Google-account sign-in across all ten PCs; Entra Join provides deeper native Windows integration, device trust, passwordless enterprise authentication and access-policy integration. The latter capabilities have value only when tied to a business requirement.
 
-Neither option requires a customer-managed cloud VM or replacement domain controller. Solution 2 requires neither a Google Cloud Platform project nor Azure infrastructure. Solution 1 does not technically require an Azure resource subscription for Entra Join and Intune alone; the subscription in the existing architecture is a project governance choice. Solution 3 (AVD) remains an exception requiring a separate centralized-desktop business case.
+Neither option requires a customer-managed cloud VM or replacement domain controller. The Google Workspace + GCPW approach requires neither a Google Cloud Platform project nor Azure infrastructure. Microsoft Entra ID Join + Intune does not technically require an Azure resource subscription on its own; any subscription is a separate governance choice. This assessment focuses on the two workstation identity and management approaches.
 
 ## 2. Business reassessment
 
@@ -29,7 +29,7 @@ The comparison should reflect the organization’s existing platform investments
 | Operating cost | Compare licensing, supplemental controls, implementation, and routine support over the planning period. Verify Office and security rights independently. |
 ## 3. Authentication architectures
 
-### 3.1 Solution 1 — Entra ID + Intune
+### 3.1 Microsoft Entra ID + Intune
 
 ```mermaid
 flowchart TD
@@ -44,7 +44,7 @@ flowchart TD
 
 Entra is the authoritative workforce directory. Windows has a native organizational device identity; supported authentication flows use a Primary Refresh Token (PRT) and device/user claims. Intune manages Windows configuration and compliance. Entra Conditional Access evaluates applicable cloud resource access requests, not every local Windows unlock. Google Workspace remains a separate service and account store; SAML federation and lifecycle provisioning must be configured and tested separately. Existing Google sessions, alternate sign-in paths and application-specific behavior require explicit validation. [M1–M3]
 
-### 3.2 Solution 2 — Google Workspace + GCPW
+### 3.2 Google Workspace + GCPW
 
 ```mermaid
 flowchart TD
@@ -62,7 +62,7 @@ GCPW authenticates against the managed Google account and maintains the associat
 
 Baseline: Entra ID P1 + Intune Plan 1 (within the proposed Business Premium bundle) versus Google Workspace with GCPW. Impact labels are qualitative capability gaps, not measured incident probabilities.
 
-| Capability | Solution 1 | Solution 2 | Practical significance |
+| Capability | Microsoft Entra ID + Intune | Google Workspace + GCPW | Practical significance |
 |---|---|---|---|
 | Central workforce identity | Entra | Google Workspace | Both meet the core requirement. |
 | Windows sign-in across ten PCs | Native Entra Join | GCPW on every supported PC | Both viable; pilot shared-PC behavior. |
@@ -98,7 +98,7 @@ Google group membership is not automatically equivalent to Windows security grou
 
 ### 5.4 Endpoint management and security
 
-| Control | Solution 1 capability | Solution 2 treatment |
+| Control | Microsoft Entra ID + Intune | Google Workspace + GCPW |
 |---|---|---|
 | BitLocker | Policy and Entra recovery-key escrow | Google supports encryption settings; prove central key escrow and retrieval or supply secure alternative. [G5] |
 | Local administrator | Standard-user controls and Windows LAPS | Enforce standard users; implement unique automatically rotated support passwords or approved equivalent. |
@@ -136,7 +136,7 @@ Use one representative user and one non-critical Windows 11 Pro PC, plus a secon
 
 **Conditional go:** A supported supplemental control or Google entitlement upgrade resolves a defined gap; re-test and approve incremental TCO before rollout.
 
-**No-go:** A mandatory control cannot be satisfied or accepted; a required application depends on unresolved AD services; or the supplemental operating model is more costly/complex than the Microsoft alternative. Reassess Solution 1 or remediate the dependency first.
+**No-go:** A mandatory control cannot be satisfied or accepted; a required application depends on unresolved AD services; or the supplemental operating model is more costly/complex than the Microsoft alternative. Reassess Microsoft Entra ID + Intune or remediate the dependency first.
 
 ## 7. Open decisions
 
