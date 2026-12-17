@@ -2,6 +2,10 @@
   "use strict";
 
   const contentRoot = document.querySelector("[data-integrated-content]") || document.documentElement;
+  if (window.mermaid) {
+    window.mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default" });
+    window.mermaid.run({ querySelector: ".mermaid" });
+  }
   const themeButton = document.getElementById("themeButton");
   const savedTheme = localStorage.getItem("docs-theme");
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;

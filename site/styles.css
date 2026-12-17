@@ -122,6 +122,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .markdown-body code { padding: .16em .38em; border-radius: 5px; background: var(--code); font: .9em ui-monospace, SFMono-Regular, Consolas, monospace; }
 .markdown-body pre { overflow: auto; padding: 18px; border: 1px solid var(--line); border-radius: 11px; color: var(--ink); background: var(--code); line-height: 1.5; }
 .markdown-body pre code { padding: 0; background: transparent; }
+.markdown-body pre.mermaid { overflow: auto; text-align: center; background: var(--code); }
+.markdown-body pre.mermaid svg { max-width: 100%; height: auto; }
 .markdown-body blockquote { margin: 1.2em 0; padding: .1em 1.2em; border-left: 4px solid var(--azure); color: var(--muted); background: var(--soft); }
 .markdown-body table { display: block; width: max-content; max-width: 100%; overflow: auto; border-spacing: 0; border-collapse: collapse; }
 .markdown-body th, .markdown-body td { padding: 9px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }

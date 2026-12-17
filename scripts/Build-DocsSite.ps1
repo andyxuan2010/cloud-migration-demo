@@ -166,10 +166,15 @@ function Convert-MarkdownToHtml {
     foreach ($line in $lines) {
         if ($inCode) {
             if ($line -match '^\s*```') {
-                $languageClass = if ($codeLanguage) { " class=`"language-$([regex]::Replace($codeLanguage.ToLowerInvariant(), '[^a-z0-9-]', ''))`"" } else { "" }
-                [void]$builder.Append("<pre><code$languageClass>")
-                [void]$builder.Append((Encode-Html ($codeLines -join "`n")))
-                [void]$builder.AppendLine('</code></pre>')
+                $codeContent = Encode-Html ($codeLines -join "`n")
+                if ($codeLanguage -eq 'mermaid') {
+                    [void]$builder.AppendLine("<pre class=`"mermaid`">$codeContent</pre>")
+                } else {
+                    $languageClass = if ($codeLanguage) { " class=`"language-$([regex]::Replace($codeLanguage.ToLowerInvariant(), '[^a-z0-9-]', ''))`"" } else { "" }
+                    [void]$builder.Append("<pre><code$languageClass>")
+                    [void]$builder.Append($codeContent)
+                    [void]$builder.AppendLine('</code></pre>')
+                }
                 $inCode = $false
                 $codeLanguage = ""
                 $codeLines.Clear()
