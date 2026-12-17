@@ -58,6 +58,29 @@ flowchart TD
 
 GCPW authenticates against the managed Google account and maintains the associated Windows credentials. After AD retirement, PCs use a workgroup-style configuration rather than native cloud directory membership. Multiple corporate users can sign in to each PC if permitted, but only one user per PC enrolls it into Google Windows device management. Device-level settings apply across users; user-specific enrollment, reassignment and offboarding must be tested. Each user has a local profile on each PC; neither architecture provides roaming profiles by default. [G1–G3]
 
+### 3.3 Google account, Windows profile, and device lifecycle
+
+The lifecycle below highlights profile association, password synchronization, offline sign-in, and local-account cleanup. The pilot should confirm the profile and recovery steps on a representative PC. [G2, G3, G6, G7]
+
+```mermaid
+flowchart TD
+    A[Provision managed Google account] --> B[Install and configure GCPW]
+    B --> C[User completes first sign-in online]
+    C --> D{Matching Windows profile exists?}
+    D -->|Yes| E[Associate Google account with existing profile]
+    D -->|No| F[Create new Windows profile and migrate required data]
+    E --> G[Enroll device and apply supported Windows settings]
+    F --> G
+    G --> H[User works online or within configured offline validity]
+    H --> I[Google password changes]
+    I --> J[Next online sign-in synchronizes Windows credential]
+    J --> H
+    H --> K[Offboard user: suspend account and revoke sessions]
+    K --> L[Contain online access; assess offline local access]
+    L --> M[Disable or remove local Windows account]
+    M --> N[Retain or securely remove profile data; unenroll device]
+```
+
 ## 4. Identity and authentication capability comparison
 
 Baseline: Entra ID P1 + Intune Plan 1 (within the proposed Business Premium bundle) versus Google Workspace with GCPW. Impact labels are qualitative capability gaps, not measured incident probabilities.
@@ -140,6 +163,26 @@ Use one representative user and one non-critical Windows 11 Pro PC, plus a secon
 **Conditional go:** A supported supplemental control or Google entitlement upgrade resolves a defined gap; re-test and approve incremental TCO before rollout.
 
 **No-go:** A mandatory control cannot be satisfied or accepted; a required application depends on unresolved AD services; or the supplemental operating model is more costly/complex than the Microsoft alternative. Reassess Microsoft Entra ID + Intune or remediate the dependency first.
+
+### 6.1 Pilot decision flow
+
+Use this flow to apply the acceptance gates. A Google-first rollout proceeds only after mandatory requirements pass and the operating cost and support model are acceptable.
+
+```mermaid
+flowchart TD
+    A[Confirm mandatory requirements and AD dependencies] --> B[Run Google Workspace + GCPW pilot]
+    B --> C{All mandatory controls pass?}
+    C -->|Yes| D{Three-year cost and support are acceptable?}
+    D -->|Yes| E[Approve Google Workspace + GCPW rollout]
+    D -->|No| H[Compare with Microsoft Entra ID + Intune]
+    C -->|No| F{Can supported Google controls close the gaps?}
+    F -->|Yes| G[Remediate and repeat affected tests]
+    G --> C
+    F -->|No| H
+    H --> I{Unresolved AD dependency?}
+    I -->|Yes| J[Pause rollout and resolve dependency]
+    I -->|No| K[Select Entra ID + Intune if it meets requirements and cost]
+```
 
 ## 7. Open decisions
 
