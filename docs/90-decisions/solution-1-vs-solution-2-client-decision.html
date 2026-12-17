@@ -7,7 +7,7 @@
   <meta name="description" content="Architecture and requirements guidance for moving a small-business Windows environment from on-premises Active Directory to cloud-native identity, endpoint, and desktop services.">
   <meta name="color-scheme" content="light dark">
   <title>Microsoft Entra ID + Intune vs. Google Workspace + GCPW: Side-by-Side Business Assessment · Cloud Migration Demo</title>
-  <link rel="stylesheet" href="../../styles.css?v=7af98078ceee">
+  <link rel="stylesheet" href="../../styles.css?v=67adbec4aab1">
 </head>
 <body data-index-path="../../index.html">
   <header class="topbar">
@@ -193,7 +193,7 @@
 <td>Common remediation requirement.</td>
 </tr>
 </tbody></table>
-<h2>5. Material weaknesses and treatment</h2>
+<h2>5. Capability gaps and how to address them</h2>
 <h3>5.1 Device trust and conditional access</h3>
 <p>Device management and application authorization are distinct. Google Workspace Windows-management and Context-Aware Access capabilities depend on the subscribed edition and assigned entitlements. If corporate Gmail/Drive access must be denied from unmanaged or insecure devices, evaluate eligible Google Enterprise editions or Cloud Identity Premium and verify assignment, supported apps, device signals and commercial terms. Do not assume an edition upgrade is unnecessary or that it exactly replicates Entra compliance.</p>
 <p>Entra ID P1 + Intune can enforce compliant-device access for supported Entra-protected resources. For Google Workspace via SAML, validate the actual federation path, browser/device claim support, session lifetime and bypass paths. Do not claim that Entra policies automatically protect every Google API, existing session or direct sign-in. Risk-based Entra Identity Protection controls may require P2; do not attribute them to P1 by default.</p>
@@ -369,6 +369,6 @@
 </main>
 
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
-  <script src="../../site.js?v=7af98078ceee" defer></script>
+  <script src="../../site.js?v=67adbec4aab1" defer></script>
 </body>
 </html>
