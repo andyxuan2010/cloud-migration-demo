@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Architecture and requirements guidance for moving a small-business Windows environment from on-premises Active Directory to cloud-native identity, endpoint, and desktop services.">
   <meta name="color-scheme" content="light dark">
-  <title>Azure/GCP Comparison — Side-by-Side and Business Assessment · Cloud Migration Demo</title>
-  <link rel="stylesheet" href="../../styles.css?v=e2423bf685c9">
+  <title>Microsoft Entra ID + Intune vs. Google Workspace + GCPW: Side-by-Side Business Assessment · Cloud Migration Demo</title>
+  <link rel="stylesheet" href="../../styles.css?v=7af98078ceee">
 </head>
 <body data-index-path="../../index.html">
   <header class="topbar">
@@ -41,12 +41,12 @@
       <a class="github-link" href="https://github.com/andyxuan2010/cloud-migration-demo/blob/main/docs/90-decisions/solution-1-vs-solution-2-client-decision.md" target="_blank" rel="noopener">View source on GitHub ↗</a>
     </div>
     <div class="markdown-body">
-    <p><strong>Status:</strong> Proposed — pilot approval pending <strong>Date:</strong> 2026-12-17 <strong>Scope:</strong> Six initial users, up to ten company-owned Windows PCs, retirement of on-premises AD DS <strong>Decision owner:</strong> Business owner, supported by the implementation owner <strong>Related documents:</strong> <a href="requirements.html">Requirements</a>, <a href="cloud-identity-migration-options.html">Three-solution comparison</a>, <a href="../10-architecture/entra-id-intune-architecture.html">Solution 1 architecture</a>, <a href="../10-architecture/google-workspace-gcpw-architecture.html">Solution 2 architecture</a></p>
+    <p><strong>Status:</strong> Proposed — pilot approval pending <strong>Date:</strong> 2026-12-17 <strong>Scope:</strong> Six initial users, up to ten company-owned Windows PCs, retirement of on-premises AD DS <strong>Decision owner:</strong> Business owner, supported by the implementation owner <strong>Related documents:</strong> <a href="requirements.html">Requirements</a>, <a href="cloud-identity-migration-options.html">Three-solution comparison</a>, <a href="../10-architecture/entra-id-intune-architecture.html">Microsoft Entra ID + Intune architecture</a>, <a href="../10-architecture/google-workspace-gcpw-architecture.html">Google Workspace + GCPW architecture</a></p>
 <h2>1. Executive decision</h2>
-<p>Prioritize Solution 2 (Google Workspace + Google Credential Provider for Windows [GCPW] + Windows device management) for a controlled pilot. Retain Solution 1 (Microsoft Entra ID Join + Intune) as the alternative if mandatory endpoint, security, recovery or operational requirements cannot be met economically using Google-native and compatible supplemental controls.</p>
+<p>Prioritize the Google Workspace + GCPW + Windows device-management approach for a controlled pilot. Retain Microsoft Entra ID Join + Intune as the alternative if mandatory endpoint, security, recovery or operational requirements cannot be met economically using Google-native and compatible supplemental controls.</p>
 <p>This revises the preferred <strong>pilot candidate</strong>, not the approved production architecture. The <a href="requirements.html">requirements</a> remain authoritative. No mandatory control is waived by this addendum.</p>
 <p>The central distinction is unified <strong>user credentials</strong> versus native Windows <strong>user and device identity</strong>. GCPW can provide centralized corporate Google-account sign-in across all ten PCs; Entra Join provides deeper native Windows integration, device trust, passwordless enterprise authentication and access-policy integration. The latter capabilities have value only when tied to a business requirement.</p>
-<p>Neither option requires a customer-managed cloud VM or replacement domain controller. Solution 2 requires neither a Google Cloud Platform project nor Azure infrastructure. Solution 1 does not technically require an Azure resource subscription for Entra Join and Intune alone; the subscription in the existing architecture is a project governance choice. Solution 3 (AVD) remains an exception requiring a separate centralized-desktop business case.</p>
+<p>Neither option requires a customer-managed cloud VM or replacement domain controller. The Google Workspace + GCPW approach requires neither a Google Cloud Platform project nor Azure infrastructure. Microsoft Entra ID Join + Intune does not technically require an Azure resource subscription on its own; any subscription is a separate governance choice. This assessment focuses on the two workstation identity and management approaches.</p>
 <h2>2. Business reassessment</h2>
 <p>The comparison should reflect the organization’s existing platform investments, licensing entitlements, Windows-management needs, application integrations, support model, and tolerance for operational complexity. Validate the current tenant and application requirements before selecting a pilot; do not assume a specific license, integration, or cost saving without confirming it.</p>
 <table><thead><tr>
@@ -75,7 +75,7 @@
 </tr>
 </tbody></table>
 <h2>3. Authentication architectures</h2>
-<h3>3.1 Solution 1 — Entra ID + Intune</h3>
+<h3>3.1 Microsoft Entra ID + Intune</h3>
 <pre class="mermaid">flowchart TD
     U[Employee] --&gt; W[Entra-joined Windows PC]
     W --&gt; E[Microsoft Entra ID]
@@ -85,7 +85,7 @@
     E --&gt;|SAML federation| G[Google Workspace]
     E --&gt;|Supported Conditional Access| M</pre>
 <p>Entra is the authoritative workforce directory. Windows has a native organizational device identity; supported authentication flows use a Primary Refresh Token (PRT) and device/user claims. Intune manages Windows configuration and compliance. Entra Conditional Access evaluates applicable cloud resource access requests, not every local Windows unlock. Google Workspace remains a separate service and account store; SAML federation and lifecycle provisioning must be configured and tested separately. Existing Google sessions, alternate sign-in paths and application-specific behavior require explicit validation. [M1–M3]</p>
-<h3>3.2 Solution 2 — Google Workspace + GCPW</h3>
+<h3>3.2 Google Workspace + GCPW</h3>
 <pre class="mermaid">flowchart TD
     U[Employee] --&gt; C[GCPW on Windows PC]
     C --&gt; G[Google Workspace identity and 2SV]
@@ -98,8 +98,8 @@
 <p>Baseline: Entra ID P1 + Intune Plan 1 (within the proposed Business Premium bundle) versus Google Workspace with GCPW. Impact labels are qualitative capability gaps, not measured incident probabilities.</p>
 <table><thead><tr>
 <th>Capability</th>
-<th>Solution 1</th>
-<th>Solution 2</th>
+<th>Microsoft Entra ID + Intune</th>
+<th>Google Workspace + GCPW</th>
 <th>Practical significance</th>
 </tr></thead><tbody>
 <tr>
@@ -204,8 +204,8 @@
 <h3>5.4 Endpoint management and security</h3>
 <table><thead><tr>
 <th>Control</th>
-<th>Solution 1 capability</th>
-<th>Solution 2 treatment</th>
+<th>Microsoft Entra ID + Intune</th>
+<th>Google Workspace + GCPW</th>
 </tr></thead><tbody>
 <tr>
 <td>BitLocker</td>
@@ -344,7 +344,7 @@
 </tbody></table>
 <p><strong>Go:</strong> All mandatory controls pass or have formally approved risk waivers; cost, support effort, recovery and user experience are acceptable.</p>
 <p><strong>Conditional go:</strong> A supported supplemental control or Google entitlement upgrade resolves a defined gap; re-test and approve incremental TCO before rollout.</p>
-<p><strong>No-go:</strong> A mandatory control cannot be satisfied or accepted; a required application depends on unresolved AD services; or the supplemental operating model is more costly/complex than the Microsoft alternative. Reassess Solution 1 or remediate the dependency first.</p>
+<p><strong>No-go:</strong> A mandatory control cannot be satisfied or accepted; a required application depends on unresolved AD services; or the supplemental operating model is more costly/complex than the Microsoft alternative. Reassess Microsoft Entra ID + Intune or remediate the dependency first.</p>
 <h2>7. Open decisions</h2>
 <p>Existing Office, Windows, security, backup and support licences; actual GPO/server-role dependencies; shared-PC assignment model; required device-based access restrictions; cyber-insurance obligations; recovery objectives; and final three-year TCO remain unverified. No production rollout or domain controller retirement is authorized by this document.</p>
 <h2>8. Official references</h2>
@@ -369,6 +369,6 @@
 </main>
 
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
-  <script src="../../site.js?v=e2423bf685c9" defer></script>
+  <script src="../../site.js?v=7af98078ceee" defer></script>
 </body>
 </html>

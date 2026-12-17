@@ -1,10 +1,5 @@
 [
   {
-    "title": "Azure/GCP Comparison — Side-by-Side and Business Assessment",
-    "path": "docs/90-decisions/solution-1-vs-solution-2-client-decision.html",
-    "summary": "**Status:** Proposed — pilot approval pending"
-  },
-  {
     "title": "Cloud Identity and Desktop Modernization Options",
     "path": "docs/90-decisions/cloud-identity-migration-options.html",
     "summary": "**Document status:** Draft v0.1"
@@ -13,6 +8,11 @@
     "title": "Cloud Migration Demo for Small Business",
     "path": "docs/readme.html",
     "summary": "Architecture and requirements documentation for modernizing a small-business Windows environment and retiring its on-premises Active Directory Domain Services (AD DS) dependency."
+  },
+  {
+    "title": "Microsoft Entra ID + Intune vs. Google Workspace + GCPW: Side-by-Side Business Assessment",
+    "path": "docs/90-decisions/solution-1-vs-solution-2-client-decision.html",
+    "summary": "**Status:** Proposed — pilot approval pending"
   },
   {
     "title": "Small-Business Cloud Identity and Endpoint Requirements",
