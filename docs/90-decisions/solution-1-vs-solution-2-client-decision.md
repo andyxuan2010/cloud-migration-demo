@@ -8,7 +8,7 @@
 
 ## 1. Executive decision
 
-Prioritize Solution 2 (Google Workspace Business Plus + Google Credential Provider for Windows [GCPW] + Google Windows device management) for a controlled pilot. Retain Solution 1 (Microsoft Entra ID Join + Intune) as the alternative if mandatory endpoint, security, recovery or operational requirements cannot be met economically using Google-native and compatible supplemental controls.
+Prioritize Solution 2 (Google Workspace + Google Credential Provider for Windows [GCPW] + Windows device management) for a controlled pilot. Retain Solution 1 (Microsoft Entra ID Join + Intune) as the alternative if mandatory endpoint, security, recovery or operational requirements cannot be met economically using Google-native and compatible supplemental controls.
 
 This revises the preferred **pilot candidate**, not the approved production architecture. The [requirements](requirements.md) remain authoritative. No mandatory control is waived by this addendum.
 
@@ -18,19 +18,15 @@ Neither option requires a customer-managed cloud VM or replacement domain contro
 
 ## 2. Business reassessment
 
-The client stated:
+The comparison should reflect the organization’s existing platform investments, licensing entitlements, Windows-management needs, application integrations, support model, and tolerance for operational complexity. Validate the current tenant and application requirements before selecting a pilot; do not assume a specific license, integration, or cost saving without confirming it.
 
-> We're already on **Workspace Business Plus,** which includes Windows sign-in through GCPW and device management. Everyone already works in Google, so one identity and one admin console would keep things simple. It would also avoid new Microsoft licences and the SAML setup/
-
-| Statement | Assessment |
+| Decision factor | Assessment |
 |---|---|
-| Business Plus includes GCPW and Windows management | Confirmed by Google documentation [G1]. Verify assignments in the tenant. |
-| Google is already the productivity platform | Client-confirmed; supports retaining Google as authoritative directory. |
-| One identity | Achievable for Google Workspace and GCPW Windows sign-in. Non-Google applications may require additional accounts or federation. |
-| One admin console | Achievable for the primary Google identity and supported Windows management settings. Backup, endpoint protection and remote support may still require separate consoles. |
-| Avoid Microsoft licences | No new Microsoft identity or MDM licence required for GCPW. Existing Windows, Office and security entitlements must be verified independently. |
-| Avoid SAML setup | Avoids Entra-to-Google federation in the proposed Google-first model. Other SaaS applications may still need SAML/OIDC integration. |
-
+| Existing platform investment | Confirm which identity, collaboration, Office, endpoint-security, and backup services are already licensed and actively used. Compare incremental costs above those entitlements. |
+| Windows identity | GCPW connects Google authentication with local Windows accounts. Entra Join provides native Windows user and device identity. Select according to the required sign-in and device-trust capabilities. |
+| Administration | Compare the consoles and operating procedures needed for identity, Windows management, endpoint protection, backup, and remote support. |
+| Application integration | Inventory SaaS applications and determine whether they require SAML/OIDC federation, separate accounts, or automated provisioning. |
+| Operating cost | Compare licensing, supplemental controls, implementation, and routine support over the planning period. Verify Office and security rights independently. |
 ## 3. Authentication architectures
 
 ### 3.1 Solution 1 — Entra ID + Intune
@@ -64,7 +60,7 @@ GCPW authenticates against the managed Google account and maintains the associat
 
 ## 4. Identity and authentication capability comparison
 
-Baseline: Entra ID P1 + Intune Plan 1 (within the proposed Business Premium bundle) versus existing Google Workspace Business Plus with GCPW. Impact labels are qualitative capability gaps, not measured incident probabilities.
+Baseline: Entra ID P1 + Intune Plan 1 (within the proposed Business Premium bundle) versus Google Workspace with GCPW. Impact labels are qualitative capability gaps, not measured incident probabilities.
 
 | Capability | Solution 1 | Solution 2 | Practical significance |
 |---|---|---|---|
@@ -76,7 +72,7 @@ Baseline: Entra ID P1 + Intune Plan 1 (within the proposed Business Premium bund
 | Passwordless enterprise Windows sign-in | Windows Hello for Business with suitable hardware/configuration | GCPW requires password; Google cloud passkeys do not provide equivalent Windows sign-in | Material if passwordless Windows authentication is required. [G2, M4] |
 | OS-integrated SSO | Entra PRT for supported flows | Google sign-in/SSO; no Entra PRT from GCPW alone | Low immediate impact for Google-centric use; higher for Microsoft applications. [M2] |
 | MFA | Entra MFA; WHfB where configured | Google 2SV during applicable online GCPW authentication | Neither implies a fresh cloud MFA challenge at every unlock. |
-| Device-aware cloud access | Entra Conditional Access using Intune compliance for supported resources | Full Google Context-Aware Access not included in Business Plus | Material if unmanaged/noncompliant devices must be denied access. [G4, M3] |
+| Device-aware cloud access | Entra Conditional Access using Intune compliance for supported resources | Access depends on the Google Workspace edition and assigned entitlements | Material if unmanaged/noncompliant devices must be denied access. [G4, M3] |
 | Password changes | Native Entra flows; offline caching still matters | Google-to-local Windows password synchronization | Additional recovery cases for Google. [G3] |
 | Offline Windows sign-in | Previously authenticated users may sign in using cached credentials | Subject to GCPW offline-validity configuration and cached credentials | Test expiry, outage and password-reset cases for both. |
 | User suspension | Central cloud revocation | Central cloud revocation | Neither guarantees immediate offline local lockout. |
@@ -88,7 +84,7 @@ Baseline: Entra ID P1 + Intune Plan 1 (within the proposed Business Premium bund
 
 ### 5.1 Device trust and conditional access
 
-Device management and application authorization are distinct. Business Plus can configure Windows settings but does not include the full Google Context-Aware Access entitlement. If corporate Gmail/Drive access must be denied from unmanaged or insecure devices, evaluate eligible Google Enterprise editions or Cloud Identity Premium and verify assignment, supported apps, device signals and commercial terms. Do not assume an edition upgrade is unnecessary or that it exactly replicates Entra compliance.
+Device management and application authorization are distinct. Google Workspace Windows-management and Context-Aware Access capabilities depend on the subscribed edition and assigned entitlements. If corporate Gmail/Drive access must be denied from unmanaged or insecure devices, evaluate eligible Google Enterprise editions or Cloud Identity Premium and verify assignment, supported apps, device signals and commercial terms. Do not assume an edition upgrade is unnecessary or that it exactly replicates Entra compliance.
 
 Entra ID P1 + Intune can enforce compliant-device access for supported Entra-protected resources. For Google Workspace via SAML, validate the actual federation path, browser/device claim support, session lifetime and bypass paths. Do not claim that Entra policies automatically protect every Google API, existing session or direct sign-in. Risk-based Entra Identity Protection controls may require P2; do not attribute them to P1 by default.
 
