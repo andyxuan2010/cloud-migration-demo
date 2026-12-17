@@ -118,9 +118,12 @@ Use one representative user and one non-critical Windows 11 Pro PC, plus a secon
 | Test | Requirements reference | Acceptance evidence | Status |
 |---|---|---|---|
 | Corporate GCPW sign-in and 2SV; reject unapproved domains | IAM-01, IAM-04 | Successful/denied sign-in records | Pending |
-| Password change, reset, offline validity and recovery | IAM-11, STB-06 | Test cases and measured continuity | Pending |
+| Password change, reset, offline validity and recovery | IAM-11, STB-06 | Verify sync timing, online sign-in requirement, reset path, lockout recovery, and continuity. [G2, G3] | Pending |
+| Existing Windows profile association and data continuity | DIS-08, MIG-04, MIG-05 | Confirm whether GCPW associates the current profile or creates a new one; verify files, settings, application access, and rollback. [G3] | Pending |
+| First sign-in on a new or rebuilt PC during an internet outage | BUS-04, MIG-01, STB-06 | Test first-time sign-in with and without connectivity; document prerequisites and a workable recovery path. [G2, G3] | Pending |
 | Shared PC sign-in, enrollment ownership and reassignment | END-04, BUS-06 | Two users; policy scope and enrollment records | Pending |
 | Account suspension, token revocation, offline containment and remote actions | IAM-10, END-14 | Documented online/offline results and residual risk | Pending |
+| GCPW removal and offboarding cleanup | IAM-10, DAT-08, MIG-08 | After uninstall, verify local account disablement/removal, profile ownership, file retention, and device unenrollment. [G6] | Pending |
 | Managed/unmanaged cloud access | IAM-14, SEC-01 | Test required access rules; price eligible upgrade if needed | Pending |
 | BitLocker encryption and central key retrieval | END-05 | Successful recovery test with authorized administrator | Pending |
 | Antivirus/EDR, firewall and alert routing | END-06, SEC-03 | Central status and test alert | Pending |
@@ -151,6 +154,8 @@ Product documentation checked on 2026-12-17. Verify tenant-specific entitlements
 - **G3** — Google: [Prepare to install GCPW](https://knowledge.workspace.google.com/admin/devices/prepare-to-install-gcpw) and [installation instructions](https://knowledge.workspace.google.com/admin/devices/install-google-credential-provider-for-windows).
 - **G4** — Google: [Context-Aware Access and supported editions](https://knowledge.workspace.google.com/admin/security/protect-your-business-with-context-aware-access).
 - **G5** — Google: [Configure BitLocker](https://knowledge.workspace.google.com/admin/devices/configure-bitlocker-on-windows-10-or-11-devices).
+- **G6** — Google: [Uninstall GCPW](https://knowledge.workspace.google.com/admin/devices/uninstall-google-credential-provider-for-windows).
+- **G7** — Google: [Associate Google Accounts with existing Windows profiles](https://knowledge.workspace.google.com/admin/devices/associate-google-accounts-with-existing-windows-profiles).
 - **M1** — Microsoft: [Entra joined devices](https://learn.microsoft.com/en-us/entra/identity/devices/concept-directory-join).
 - **M2** — Microsoft: [Primary Refresh Token](https://learn.microsoft.com/en-us/entra/identity/devices/concept-primary-refresh-token).
 - **M3** — Microsoft: [Require device compliance with Conditional Access](https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-device-compliance).
