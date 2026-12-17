@@ -7,7 +7,7 @@
   <meta name="description" content="Architecture and requirements guidance for moving a small-business Windows environment from on-premises Active Directory to cloud-native identity, endpoint, and desktop services.">
   <meta name="color-scheme" content="light dark">
   <title>Solution 1 vs. Solution 2 — Client Concern and Decision Addendum · Cloud Migration Demo</title>
-  <link rel="stylesheet" href="../../styles.css?v=e5725ca68600">
+  <link rel="stylesheet" href="../../styles.css?v=78ed5fe4bd96">
 </head>
 <body data-index-path="../../index.html">
   <header class="topbar">
@@ -254,57 +254,7 @@
 </tr>
 </tbody></table>
 <p>Do not deploy two competing Windows MDM authorities. Validate vendor support for the exact GCPW, management, security and remote-support combination before deployment. Prefer one supplemental platform where necessary; avoid custom scripts or multiple products that defeat the simplicity objective. [G1, M5–M6]</p>
-<h2>6. Cost and effort reassessment</h2>
-<p>The earlier documents imposed six Microsoft 365 Business Premium with Teams subscriptions as a common portfolio baseline, including Solution 2. That was a modeling assumption, not a GCPW prerequisite. The client feedback justifies reopening that assumption.</p>
-<p>Use incremental costs above the existing Google Workspace subscription, which is retained in both scenarios. The following is an illustration using the existing repository planning prices, not a new vendor quotation. All amounts CAD, pre-tax, six users.</p>
-<table><thead><tr>
-<th>Item</th>
-<th>Solution 1</th>
-<th>Solution 2</th>
-</tr></thead><tbody>
-<tr>
-<td>Additional identity/MDM subscription in proposed baseline</td>
-<td>$178.80/month (Business Premium bundle including Office and Defender)</td>
-<td>$0 for GCPW and Google management, assuming existing eligible assignments</td>
-</tr>
-<tr>
-<td>Independent backup allowance</td>
-<td>$50–100/month</td>
-<td>$50–100/month</td>
-</tr>
-<tr>
-<td>Other Office/security/MDM/access-control licensing</td>
-<td>Verify existing rights; avoid double-counting bundle</td>
-<td>TBD after entitlement review and gap analysis</td>
-</tr>
-<tr>
-<td>Baseline implementation</td>
-<td>36–54 hours</td>
-<td>30–46 hours</td>
-</tr>
-<tr>
-<td>One-time implementation at $125–150/hour</td>
-<td>$4,500–8,100</td>
-<td>$3,750–6,900</td>
-</tr>
-<tr>
-<td>Routine support estimate from existing design</td>
-<td>3–5 hours/month</td>
-<td>3–6 hours/month</td>
-</tr>
-</tbody></table>
-<p>The existing effort estimates include foundation work and must be re-estimated if the Microsoft baseline or Azure governance scope is removed. Support estimates are not guarantees; benchmark against NFR-04 (approximately four hours/month excluding incidents and projects).</p>
-<p>At the original $29.80/user/month planning rate, avoiding six new Business Premium subscriptions saves $178.80/month, $2,145.60/year or $6,436.80 over three years before supplemental costs. This is a gross licensing difference, not net savings or full TCO.</p>
-<p>Three-year incremental TCO formula:</p>
-<p><code>Implementation + 36 &#215; (incremental licences + backup + endpoint tools + support + cloud consumption) + hardware replacement + other approved costs</code></p>
-<p>Compare equivalent required controls. If extra Google licensing, security tooling and support collectively exceed the Microsoft alternative&#39;s incremental cost, revisit the decision. Obtain current Canadian quotations and confirm Office activation rights before procurement. Consider standalone Microsoft licensing alternatives where they meet all selected requirements; Business Premium is not the only possible Entra/Intune licensing model.</p>
-<h2>7. Proposed response to the client</h2>
-<blockquote>Your existing Google Workspace Business Plus subscription makes the Google-first solution a strong candidate. GCPW can centralize Windows sign-in across all ten PCs using your existing Google accounts, without introducing Entra ID or Microsoft-to-Google SAML federation.</blockquote>
-<blockquote></blockquote>
-<blockquote>The distinction is that GCPW integrates Google authentication with local Windows accounts, whereas Entra Join provides native Windows user and device identity. With Google we would have less integrated Windows passwordless authentication, device-based access enforcement, automated provisioning and endpoint security management. Business Plus includes Windows management but not Google&#39;s full Context-Aware Access capability.</blockquote>
-<blockquote></blockquote>
-<blockquote>These differences may not justify additional Microsoft licensing for your environment. I recommend piloting GCPW and Google Windows management on one PC, validating encryption and recovery keys, patching, local administrator controls, endpoint protection, offboarding and device recovery. If the existing subscription and security tools satisfy our requirements, we can proceed with the Google-first approach. If not, we can compare the cost of closing the identified gaps against Entra ID and Intune.</blockquote>
-<h2>8. Pilot acceptance and decision gates</h2>
+<h2>6. Pilot acceptance and decision gates</h2>
 <p>Use one representative user and one non-critical Windows 11 Pro PC, plus a second user for shared-PC testing. Keep the AD server available throughout the pilot and rollback period.</p>
 <table><thead><tr>
 <th>Test</th>
@@ -400,9 +350,9 @@
 <p><strong>Go:</strong> All mandatory controls pass or have formally approved risk waivers; cost, support effort, recovery and user experience are acceptable.</p>
 <p><strong>Conditional go:</strong> A supported supplemental control or Google entitlement upgrade resolves a defined gap; re-test and approve incremental TCO before rollout.</p>
 <p><strong>No-go:</strong> A mandatory control cannot be satisfied or accepted; a required application depends on unresolved AD services; or the supplemental operating model is more costly/complex than the Microsoft alternative. Reassess Solution 1 or remediate the dependency first.</p>
-<h2>9. Open decisions</h2>
+<h2>7. Open decisions</h2>
 <p>Existing Office, Windows, security, backup and support licences; actual GPO/server-role dependencies; shared-PC assignment model; required device-based access restrictions; cyber-insurance obligations; recovery objectives; and final three-year TCO remain unverified. No production rollout or domain controller retirement is authorized by this document.</p>
-<h2>10. Official references</h2>
+<h2>8. Official references</h2>
 <p>Product documentation checked on 2026-12-17. Verify tenant-specific entitlements, support and commercial terms again before procurement.</p>
 <ul>
 <li><strong>G1</strong> — Google: <a href="https://knowledge.workspace.google.com/admin/devices/overview-enhanced-desktop-security-for-windows">Enhanced desktop security for Windows</a>.</li>
@@ -423,6 +373,6 @@
   </article>
 </main>
 
-  <script src="../../site.js?v=e5725ca68600" defer></script>
+  <script src="../../site.js?v=78ed5fe4bd96" defer></script>
 </body>
 </html>
