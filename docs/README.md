@@ -19,7 +19,7 @@ Architecture and requirements documentation for modernizing a small-business Win
 |---|---|
 | [requirements](90-decisions/requirements.md) | Authoritative, solution-neutral requirements and acceptance criteria. |
 | [cloud identity migration options](90-decisions/cloud-identity-migration-options.md) | Three-solution comparison, decision criteria, risks, and migration overview. |
-| [Solution 1 vs. Solution 2 client decision addendum](90-decisions/solution-1-vs-solution-2-client-decision.md) | Focused response to the client concern, comparing Entra ID + Intune with Google Workspace + GCPW, including revised cost and pilot gates. |
+| [Solution 1 vs. Solution 2 client decision addendum](90-decisions/solution-1-vs-solution-2-client-decision.md) | Focused response to the client concern, comparing Entra ID + Intune with Google Workspace + GCPW, including capability gaps and pilot gates. |
 | [entra id intune architecture](10-architecture/entra-id-intune-architecture.md) | Detailed design for Solution 1: Microsoft Entra ID + Microsoft Intune. |
 | [solution 1 implementation action plan](30-deployment/solution-1-implementation-action-plan.md) | Task-level execution checklist for Solution 1, including owners, dependencies, gates, evidence, rollback, and handover. |
 | [google workspace gcpw architecture](10-architecture/google-workspace-gcpw-architecture.md) | Detailed design for Solution 2: Google Workspace + GCPW. |
@@ -31,7 +31,7 @@ Architecture and requirements documentation for modernizing a small-business Win
 | If you are | Start with | Then read |
 |---|---|---|
 | Approving the overall direction | [cloud identity migration options](90-decisions/cloud-identity-migration-options.md), beginning with its executive summary | Section 10 of the same document, then the [requirements](90-decisions/requirements.md) acceptance criteria. |
-| Responding to the client concern about Solutions 1 and 2 | [Solution 1 vs. Solution 2 client decision addendum](90-decisions/solution-1-vs-solution-2-client-decision.md) | The focused comparison, revised incremental cost, proposed client response, and pilot gates. |
+| Responding to the client concern about Solutions 1 and 2 | [Solution 1 vs. Solution 2 client decision addendum](90-decisions/solution-1-vs-solution-2-client-decision.md) | The focused capability comparison, client feedback, and pilot gates. |
 | Checking requirements coverage | [requirements](90-decisions/requirements.md) | The architecture document for each solution under review. |
 | Designing or building the preferred solution | [entra id intune architecture](10-architecture/entra-id-intune-architecture.md) | [solution 1 implementation action plan](30-deployment/solution-1-implementation-action-plan.md). |
 | Evaluating a conditional alternative | [google workspace gcpw architecture](10-architecture/google-workspace-gcpw-architecture.md) (Solution 2) or [azure virtual desktop architecture](10-architecture/azure-virtual-desktop-architecture.md) (Solution 3) | Section 10.2 of the options document, which lists the conditions for each alternative, and the [solution 3 implementation action plan](30-deployment/solution-3-implementation-action-plan.md) for AVD. |
