@@ -7,7 +7,7 @@
   <meta name="description" content="Architecture and requirements guidance for moving a small-business Windows environment from on-premises Active Directory to cloud-native identity, endpoint, and desktop services.">
   <meta name="color-scheme" content="light dark">
   <title>Microsoft Entra ID + Intune vs. Google Workspace + GCPW: Side-by-Side Business Assessment · Cloud Migration Demo</title>
-  <link rel="stylesheet" href="../../styles.css?v=67adbec4aab1">
+  <link rel="stylesheet" href="../../styles.css?v=6a2aedc7d35e">
 </head>
 <body data-index-path="../../index.html">
   <header class="topbar">
@@ -266,7 +266,19 @@
 <tr>
 <td>Password change, reset, offline validity and recovery</td>
 <td>IAM-11, STB-06</td>
-<td>Test cases and measured continuity</td>
+<td>Verify sync timing, online sign-in requirement, reset path, lockout recovery, and continuity. [G2, G3]</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>Existing Windows profile association and data continuity</td>
+<td>DIS-08, MIG-04, MIG-05</td>
+<td>Confirm whether GCPW associates the current profile or creates a new one; verify files, settings, application access, and rollback. [G3]</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>First sign-in on a new or rebuilt PC during an internet outage</td>
+<td>BUS-04, MIG-01, STB-06</td>
+<td>Test first-time sign-in with and without connectivity; document prerequisites and a workable recovery path. [G2, G3]</td>
 <td>Pending</td>
 </tr>
 <tr>
@@ -279,6 +291,12 @@
 <td>Account suspension, token revocation, offline containment and remote actions</td>
 <td>IAM-10, END-14</td>
 <td>Documented online/offline results and residual risk</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>GCPW removal and offboarding cleanup</td>
+<td>IAM-10, DAT-08, MIG-08</td>
+<td>After uninstall, verify local account disablement/removal, profile ownership, file retention, and device unenrollment. [G6]</td>
 <td>Pending</td>
 </tr>
 <tr>
@@ -355,6 +373,8 @@
 <li><strong>G3</strong> — Google: <a href="https://knowledge.workspace.google.com/admin/devices/prepare-to-install-gcpw">Prepare to install GCPW</a> and <a href="https://knowledge.workspace.google.com/admin/devices/install-google-credential-provider-for-windows">installation instructions</a>.</li>
 <li><strong>G4</strong> — Google: <a href="https://knowledge.workspace.google.com/admin/security/protect-your-business-with-context-aware-access">Context-Aware Access and supported editions</a>.</li>
 <li><strong>G5</strong> — Google: <a href="https://knowledge.workspace.google.com/admin/devices/configure-bitlocker-on-windows-10-or-11-devices">Configure BitLocker</a>.</li>
+<li><strong>G6</strong> — Google: <a href="https://knowledge.workspace.google.com/admin/devices/uninstall-google-credential-provider-for-windows">Uninstall GCPW</a>.</li>
+<li><strong>G7</strong> — Google: <a href="https://knowledge.workspace.google.com/admin/devices/associate-google-accounts-with-existing-windows-profiles">Associate Google Accounts with existing Windows profiles</a>.</li>
 <li><strong>M1</strong> — Microsoft: <a href="https://learn.microsoft.com/en-us/entra/identity/devices/concept-directory-join">Entra joined devices</a>.</li>
 <li><strong>M2</strong> — Microsoft: <a href="https://learn.microsoft.com/en-us/entra/identity/devices/concept-primary-refresh-token">Primary Refresh Token</a>.</li>
 <li><strong>M3</strong> — Microsoft: <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-device-compliance">Require device compliance with Conditional Access</a>.</li>
@@ -369,6 +389,6 @@
 </main>
 
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
-  <script src="../../site.js?v=67adbec4aab1" defer></script>
+  <script src="../../site.js?v=6a2aedc7d35e" defer></script>
 </body>
 </html>
