@@ -27,6 +27,15 @@ The comparison should reflect the organization’s existing platform investments
 | Administration | Compare the consoles and operating procedures needed for identity, Windows management, endpoint protection, backup, and remote support. |
 | Application integration | Inventory SaaS applications and determine whether they require SAML/OIDC federation, separate accounts, or automated provisioning. |
 | Operating cost | Compare licensing, supplemental controls, implementation, and routine support over the planning period. Verify Office and security rights independently. |
+### 2.1 Assessment of the Google-first proposal
+
+| Consideration | Assessment | Tenant or pilot check |
+|---|---|---|
+| Existing Workspace Business Plus entitlement | Google lists Business Plus as an edition that supports GCPW with Windows device management. This makes the Google-first path technically available; it does not confirm that licenses are assigned or settings are enabled in this tenant. [G3] | Verify the assigned edition, GCPW configuration, Windows-management enrollment, and device/user limits in the Admin console. |
+| One identity | Google Workspace can remain the authoritative user directory for Google services and GCPW sign-in. GCPW associates that Google identity with a local Windows profile; the PC does not become Entra-joined. Other SaaS and Microsoft services still need their own SSO, provisioning, or account arrangements. [G1-G3] | Inventory required apps and test sign-in, account provisioning, password recovery, and offboarding for each. |
+| One admin console | Google Admin can configure GCPW and supported Windows-management settings for enrolled devices. Endpoint protection, backup, remote support, Microsoft services, and some application controls may still require separate consoles and operating procedures. [G1] | List each admin task, its console and owner, then confirm the resulting support process is acceptable. |
+| Avoid new Microsoft licensing | GCPW does not require Entra ID or Intune licenses solely to provide Google-based Windows sign-in and supported Google Windows management. This does not remove licenses needed for Office, Windows, Microsoft apps, or required security controls. Supplemental Google editions or endpoint tools may also add cost. [G1, G3] | Verify current entitlements and compare the incremental Microsoft licenses avoided with any Google upgrades, endpoint tools, implementation, and support costs. |
+| Avoid SAML setup | In the Google-first design, Entra-to-Google SAML federation is not required. SAML/OIDC may still be needed for other SaaS applications or a future Microsoft identity integration. | Confirm each application authentication method and test the approved sign-in path; do not assume all federation work disappears. |
 ## 3. Authentication architectures
 
 ### 3.1 Microsoft Entra ID + Intune
