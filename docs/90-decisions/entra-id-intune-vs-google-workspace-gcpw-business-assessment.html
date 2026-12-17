@@ -7,7 +7,7 @@
   <meta name="description" content="Architecture and requirements guidance for moving a small-business Windows environment from on-premises Active Directory to cloud-native identity, endpoint, and desktop services.">
   <meta name="color-scheme" content="light dark">
   <title>Microsoft Entra ID + Intune vs. Google Workspace + GCPW: Business Assessment · Cloud Migration Demo</title>
-  <link rel="stylesheet" href="../../styles.css?v=c1d5d85b3745">
+  <link rel="stylesheet" href="../../styles.css?v=1af8cba139af">
 </head>
 <body data-index-path="../../index.html">
   <header class="topbar">
@@ -72,6 +72,38 @@
 <tr>
 <td>Operating cost</td>
 <td>Compare licensing, supplemental controls, implementation, and routine support over the planning period. Verify Office and security rights independently.</td>
+</tr>
+</tbody></table>
+<h3>2.1 Assessment of the Google-first proposal</h3>
+<table><thead><tr>
+<th>Consideration</th>
+<th>Assessment</th>
+<th>Tenant or pilot check</th>
+</tr></thead><tbody>
+<tr>
+<td>Existing Workspace Business Plus entitlement</td>
+<td>Google lists Business Plus as an edition that supports GCPW with Windows device management. This makes the Google-first path technically available; it does not confirm that licenses are assigned or settings are enabled in this tenant. [G3]</td>
+<td>Verify the assigned edition, GCPW configuration, Windows-management enrollment, and device/user limits in the Admin console.</td>
+</tr>
+<tr>
+<td>One identity</td>
+<td>Google Workspace can remain the authoritative user directory for Google services and GCPW sign-in. GCPW associates that Google identity with a local Windows profile; the PC does not become Entra-joined. Other SaaS and Microsoft services still need their own SSO, provisioning, or account arrangements. [G1-G3]</td>
+<td>Inventory required apps and test sign-in, account provisioning, password recovery, and offboarding for each.</td>
+</tr>
+<tr>
+<td>One admin console</td>
+<td>Google Admin can configure GCPW and supported Windows-management settings for enrolled devices. Endpoint protection, backup, remote support, Microsoft services, and some application controls may still require separate consoles and operating procedures. [G1]</td>
+<td>List each admin task, its console and owner, then confirm the resulting support process is acceptable.</td>
+</tr>
+<tr>
+<td>Avoid new Microsoft licensing</td>
+<td>GCPW does not require Entra ID or Intune licenses solely to provide Google-based Windows sign-in and supported Google Windows management. This does not remove licenses needed for Office, Windows, Microsoft apps, or required security controls. Supplemental Google editions or endpoint tools may also add cost. [G1, G3]</td>
+<td>Verify current entitlements and compare the incremental Microsoft licenses avoided with any Google upgrades, endpoint tools, implementation, and support costs.</td>
+</tr>
+<tr>
+<td>Avoid SAML setup</td>
+<td>In the Google-first design, Entra-to-Google SAML federation is not required. SAML/OIDC may still be needed for other SaaS applications or a future Microsoft identity integration.</td>
+<td>Confirm each application authentication method and test the approved sign-in path; do not assume all federation work disappears.</td>
 </tr>
 </tbody></table>
 <h2>3. Authentication architectures</h2>
@@ -422,6 +454,6 @@
 </main>
 
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
-  <script src="../../site.js?v=c1d5d85b3745" defer></script>
+  <script src="../../site.js?v=1af8cba139af" defer></script>
 </body>
 </html>
