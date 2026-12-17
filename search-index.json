@@ -10,8 +10,8 @@
     "summary": "Architecture and requirements documentation for modernizing a small-business Windows environment and retiring its on-premises Active Directory Domain Services (AD DS) dependency."
   },
   {
-    "title": "Microsoft Entra ID + Intune vs. Google Workspace + GCPW: Side-by-Side Business Assessment",
-    "path": "docs/90-decisions/solution-1-vs-solution-2-client-decision.html",
+    "title": "Microsoft Entra ID + Intune vs. Google Workspace + GCPW: Business Assessment",
+    "path": "docs/90-decisions/entra-id-intune-vs-google-workspace-gcpw-business-assessment.html",
     "summary": "**Status:** Proposed — pilot approval pending"
   },
   {
