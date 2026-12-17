@@ -7,7 +7,7 @@
   <meta name="description" content="Architecture and requirements guidance for moving a small-business Windows environment from on-premises Active Directory to cloud-native identity, endpoint, and desktop services.">
   <meta name="color-scheme" content="light dark">
   <title>Solution 1 vs. Solution 2 — Client Concern and Decision Addendum · Cloud Migration Demo</title>
-  <link rel="stylesheet" href="../../styles.css?v=78ed5fe4bd96">
+  <link rel="stylesheet" href="../../styles.css?v=3afe4166803a">
 </head>
 <body data-index-path="../../index.html">
   <header class="topbar">
@@ -47,7 +47,7 @@
 <p>This revises the preferred <strong>pilot candidate</strong>, not the approved production architecture. The <a href="requirements.html">requirements</a> remain authoritative. No mandatory control is waived by this addendum.</p>
 <p>The central distinction is unified <strong>user credentials</strong> versus native Windows <strong>user and device identity</strong>. GCPW can provide centralized corporate Google-account sign-in across all ten PCs; Entra Join provides deeper native Windows integration, device trust, passwordless enterprise authentication and access-policy integration. The latter capabilities have value only when tied to a business requirement.</p>
 <p>Neither option requires a customer-managed cloud VM or replacement domain controller. Solution 2 requires neither a Google Cloud Platform project nor Azure infrastructure. Solution 1 does not technically require an Azure resource subscription for Entra Join and Intune alone; the subscription in the existing architecture is a project governance choice. Solution 3 (AVD) remains an exception requiring a separate centralized-desktop business case.</p>
-<h2>2. Client feedback and interpretation</h2>
+<h2>2. Business reassessment</h2>
 <p>The client stated:</p>
 <blockquote>We&#39;re already on <strong>Workspace Business Plus,</strong> which includes Windows sign-in through GCPW and device management. Everyone already works in Google, so one identity and one admin console would keep things simple. It would also avoid new Microsoft licences and the SAML setup/</blockquote>
 <table><thead><tr>
@@ -373,6 +373,6 @@
   </article>
 </main>
 
-  <script src="../../site.js?v=78ed5fe4bd96" defer></script>
+  <script src="../../site.js?v=3afe4166803a" defer></script>
 </body>
 </html>
