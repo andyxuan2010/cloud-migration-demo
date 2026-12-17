@@ -7,7 +7,7 @@
   <meta name="description" content="Architecture and requirements guidance for moving a small-business Windows environment from on-premises Active Directory to cloud-native identity, endpoint, and desktop services.">
   <meta name="color-scheme" content="light dark">
   <title>Microsoft Entra ID + Intune vs. Google Workspace + GCPW: Side-by-Side Business Assessment · Cloud Migration Demo</title>
-  <link rel="stylesheet" href="../../styles.css?v=6a2aedc7d35e">
+  <link rel="stylesheet" href="../../styles.css?v=67a3eaa1f575">
 </head>
 <body data-index-path="../../index.html">
   <header class="topbar">
@@ -94,6 +94,24 @@
     A[Google Admin Windows management] --&gt;|Policies and device actions| W
     G -.-&gt;|App-specific SSO if configured| T[Other SaaS applications]</pre>
 <p>GCPW authenticates against the managed Google account and maintains the associated Windows credentials. After AD retirement, PCs use a workgroup-style configuration rather than native cloud directory membership. Multiple corporate users can sign in to each PC if permitted, but only one user per PC enrolls it into Google Windows device management. Device-level settings apply across users; user-specific enrollment, reassignment and offboarding must be tested. Each user has a local profile on each PC; neither architecture provides roaming profiles by default. [G1–G3]</p>
+<h3>3.3 Google account, Windows profile, and device lifecycle</h3>
+<p>The lifecycle below highlights profile association, password synchronization, offline sign-in, and local-account cleanup. The pilot should confirm the profile and recovery steps on a representative PC. [G2, G3, G6, G7]</p>
+<pre class="mermaid">flowchart TD
+    A[Provision managed Google account] --&gt; B[Install and configure GCPW]
+    B --&gt; C[User completes first sign-in online]
+    C --&gt; D{Matching Windows profile exists?}
+    D --&gt;|Yes| E[Associate Google account with existing profile]
+    D --&gt;|No| F[Create new Windows profile and migrate required data]
+    E --&gt; G[Enroll device and apply supported Windows settings]
+    F --&gt; G
+    G --&gt; H[User works online or within configured offline validity]
+    H --&gt; I[Google password changes]
+    I --&gt; J[Next online sign-in synchronizes Windows credential]
+    J --&gt; H
+    H --&gt; K[Offboard user: suspend account and revoke sessions]
+    K --&gt; L[Contain online access; assess offline local access]
+    L --&gt; M[Disable or remove local Windows account]
+    M --&gt; N[Retain or securely remove profile data; unenroll device]</pre>
 <h2>4. Identity and authentication capability comparison</h2>
 <p>Baseline: Entra ID P1 + Intune Plan 1 (within the proposed Business Premium bundle) versus Google Workspace with GCPW. Impact labels are qualitative capability gaps, not measured incident probabilities.</p>
 <table><thead><tr>
@@ -363,6 +381,21 @@
 <p><strong>Go:</strong> All mandatory controls pass or have formally approved risk waivers; cost, support effort, recovery and user experience are acceptable.</p>
 <p><strong>Conditional go:</strong> A supported supplemental control or Google entitlement upgrade resolves a defined gap; re-test and approve incremental TCO before rollout.</p>
 <p><strong>No-go:</strong> A mandatory control cannot be satisfied or accepted; a required application depends on unresolved AD services; or the supplemental operating model is more costly/complex than the Microsoft alternative. Reassess Microsoft Entra ID + Intune or remediate the dependency first.</p>
+<h3>6.1 Pilot decision flow</h3>
+<p>Use this flow to apply the acceptance gates. A Google-first rollout proceeds only after mandatory requirements pass and the operating cost and support model are acceptable.</p>
+<pre class="mermaid">flowchart TD
+    A[Confirm mandatory requirements and AD dependencies] --&gt; B[Run Google Workspace + GCPW pilot]
+    B --&gt; C{All mandatory controls pass?}
+    C --&gt;|Yes| D{Three-year cost and support are acceptable?}
+    D --&gt;|Yes| E[Approve Google Workspace + GCPW rollout]
+    D --&gt;|No| H[Compare with Microsoft Entra ID + Intune]
+    C --&gt;|No| F{Can supported Google controls close the gaps?}
+    F --&gt;|Yes| G[Remediate and repeat affected tests]
+    G --&gt; C
+    F --&gt;|No| H
+    H --&gt; I{Unresolved AD dependency?}
+    I --&gt;|Yes| J[Pause rollout and resolve dependency]
+    I --&gt;|No| K[Select Entra ID + Intune if it meets requirements and cost]</pre>
 <h2>7. Open decisions</h2>
 <p>Existing Office, Windows, security, backup and support licences; actual GPO/server-role dependencies; shared-PC assignment model; required device-based access restrictions; cyber-insurance obligations; recovery objectives; and final three-year TCO remain unverified. No production rollout or domain controller retirement is authorized by this document.</p>
 <h2>8. Official references</h2>
@@ -389,6 +422,6 @@
 </main>
 
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
-  <script src="../../site.js?v=6a2aedc7d35e" defer></script>
+  <script src="../../site.js?v=67a3eaa1f575" defer></script>
 </body>
 </html>
