@@ -1,4 +1,4 @@
-# Solution 1 vs. Solution 2 — Client Concern and Decision Addendum
+# Azure/GCP Comparison — Side-by-Side and Business Assessment
 
 **Status:** Proposed — pilot approval pending  
 **Date:** 2026-12-17  
