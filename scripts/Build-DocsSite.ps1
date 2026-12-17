@@ -31,7 +31,7 @@ function Encode-Html {
 
 function Convert-InlineMarkdown {
     param(
-        [Parameter(Mandatory)] [string]$Text,
+        [Parameter(Mandatory)] [AllowEmptyString()] [string]$Text,
         [string]$CurrentRelativePath = ""
     )
 
